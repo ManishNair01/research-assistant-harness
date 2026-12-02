@@ -1,0 +1,17 @@
+# TODO(last): products mode. Config only, no new code paths.
+# Needs a web-search source (see harness/tools.py) before this works.
+name: products
+description: Product/market landscape with a recommended action.
+sources: [web]
+panel:
+  - name: Budget buyer
+    brief: Price-sensitive, needs clear value for money.
+  - name: Power user
+    brief: Cares about depth, limits, integrations.
+  - name: Switcher
+    brief: Currently uses a competitor, asks what justifies moving.
+report_template: |
+  # Landscape: {question}
+  ## Players
+  ## What buyers care about (each claim cited as [note-id])
+  ## Recommended action

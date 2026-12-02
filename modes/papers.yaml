@@ -1,0 +1,16 @@
+name: papers
+description: Academic literature review with gaps and a recommended direction.
+sources: [semantic_scholar]
+panel:
+  - name: Skeptical methodologist
+    brief: Attacks weak evidence, small samples, missing baselines, overclaiming.
+  - name: Domain expert
+    brief: Checks for missing seminal work and mischaracterised results.
+  - name: Industry practitioner
+    brief: Asks whether findings are usable outside the lab.
+report_template: |
+  # Literature review: {question}
+  ## Summary
+  ## Themes (each claim cited as [note-id])
+  ## Gaps
+  ## Recommended research direction

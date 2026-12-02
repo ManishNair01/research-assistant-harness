@@ -39,7 +39,8 @@ CRITIQUE_SCHEMA = {"type": "json_schema", "json_schema": {
 def _json(system, user, schema, validate, ask_fn=ask):
     """One call + one retry (bigger budget) on bad JSON / failed validation."""
     last = None
-    for budget in (2500, 5000):
+    # budgets include DeepSeek reasoning tokens, which count against max_tokens (seen up to ~3.3k)
+    for budget in (8000, 16000):
         try:
             d = json.loads(ask_fn(system, user, max_tokens=budget, temperature=0.2,
                                   response_format=schema))

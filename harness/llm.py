@@ -24,13 +24,15 @@ def _to_openai_tools(tools):
 
 
 def ask(system: str, user: str, max_tokens: int = 4000, max_continuations: int = 3,
-        temperature: float | None = None, response_format: dict | None = None) -> str:
+        temperature: float | None = None, response_format: dict | None = None,
+        reasoning: dict | None = None) -> str:
     """Single-shot call, no tools. If the model hits max_tokens, keep asking it to
     continue (up to max_continuations times) so output is never silently cut off.
 
     temperature: e.g. 0.2 for verify / panel / bias calls.
     response_format: e.g. {"type": "json_schema", "json_schema": {...}} for structured
-    output. JSON calls are NOT continued (stitched halves would be invalid JSON); a
+    output. reasoning: OpenRouter reasoning setting, e.g. {"effort": "low"}.
+    JSON calls are NOT continued (stitched halves would be invalid JSON); a
     cutoff raises ValueError so the caller's one JSON retry can handle it."""
     messages = [{"role": "system", "content": system},
                 {"role": "user", "content": user}]
@@ -39,6 +41,10 @@ def ask(system: str, user: str, max_tokens: int = 4000, max_continuations: int =
         extra["temperature"] = temperature
     if response_format is not None:
         extra["response_format"] = response_format
+    if reasoning is not None:
+        # OpenRouter reasoning control, e.g. {"effort": "low"}. Reasoning tokens count
+        # against max_tokens on DeepSeek V4.1 Flash and vary a lot (seen 700-3300 for one call).
+        extra["extra_body"] = {"reasoning": reasoning}
     text = ""
     for _ in range(max_continuations + 1):
         r = client().chat.completions.create(model=MODEL, max_tokens=max_tokens,

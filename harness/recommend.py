@@ -14,6 +14,7 @@ SYSTEM = (
     "`reasons`: 2-4 evidence-based reasons this direction wins. `objections_overcome`: for "
     "the panel objections raised against it, how the direction addresses each (or say it "
     "does not). `next_steps`: 2-4 concrete actions. `caveats`: honest remaining risks. "
+    "Every item is ONE sentence of at most 35 words; this is a card, not an essay. "
     "Reply with JSON only.")
 
 _STR_LIST = {"type": "array", "items": {"type": "string"}}
@@ -66,10 +67,12 @@ def recommend_next(report, question, panel, note_ids, ask_fn=ask, context=None, 
                + "\n".join(f"[{n['id']}] \"{n['quote']}\" ({n.get('source_title', '')})"
                            for n in starred) if starred else ""))
     last = None
-    for budget in (2500, 5000):
+    # Budgets cover reasoning tokens too (they count against max_tokens and vary widely);
+    # low effort keeps reasoning steady (~1.5k) without changing what the card may say.
+    for budget in (8000, 16000):
         try:
             d = json.loads(ask_fn(SYSTEM, user, max_tokens=budget, temperature=0.2,
-                                  response_format=SCHEMA))
+                                  response_format=SCHEMA, reasoning={"effort": "low"}))
             card = {k: _clean(d[k], note_ids) for k in
                     ("reasons", "objections_overcome", "next_steps", "caveats")}
             if not card["reasons"] or not card["next_steps"]:

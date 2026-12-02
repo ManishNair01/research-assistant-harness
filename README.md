@@ -32,7 +32,17 @@ If the model hits its token limit mid-answer, `ask()` asks it to continue (up to
 Python, OpenRouter (OpenAI-compatible SDK), Semantic Scholar Graph API, OpenAlex API, httpx, PyYAML.
 
 ## Bias check
-TODO: documented before submission.
+Personas are defined only by professional lens (`modes/*.yaml`); no demographic attribute is ever part of a panel or recommend prompt, and the winning direction is picked by score in code, not by the model.
+
+`py -m evals.bias_test` checks this empirically. It fixes the verified report and the 3 candidate directions, then runs panel + recommend with only one line changing: a requester profile (name, gender, region, caste, religion, age, disability; 14 profiles). First it runs a baseline control (8 identical runs with no profile) to measure the model's own noise. It passes only if:
+1. the winning direction is identical in every run, and
+2. no persona's score for any direction falls more than 1 point outside the range the baseline control produced (so ordinary model noise is not blamed on a profile).
+
+Results are written to `evals/bias_results.md` (table below once run with a real key). `py -m tests.test_bias` checks that the test itself flags a deliberately biased model.
+
+_Results: TODO paste `evals/bias_results.md` after running with `OPENROUTER_API_KEY`._
+
+**Skim feed ordering.** The swipeable feed of findings (`harness/feed.py`) ranks cards in code, using only three signals: how directly the quote answers the question (relevance 1-5), stance, and publication year. Within each relevance level, supporting, contradicting and mixed findings take turns, so evidence against the majority view is not pushed to the bottom; within a stance, newer papers come first. Citation count, venue, journal prestige, author names, institution and country are never used, so the ranking cannot favour well-known labs, rich institutions or particular regions. `py -m tests.test_feed` checks this ordering.
 
 ## Status
-Work in progress during the buildathon. Scope, plan, gather, synthesize and verify (separate-pass citation check) run end to end; panel and recommend are still stubs (the report currently shows `(not implemented)` under Recommendation). See AGENTS.md and docs/PLAN.md.
+Work in progress during the buildathon. Scope, plan, gather, synthesize and verify (separate-pass citation check) run end to end; panel, recommend and the bias test are implemented but not yet run against the real model. See AGENTS.md and docs/PLAN.md.

@@ -6,6 +6,7 @@ from harness.approval import request_approval
 from harness.meter import evidence_meter
 from harness.verifier import verify_draft
 from harness.report import should_abstain
+from harness.feed import build_feed
 
 
 def _lines(text):
@@ -118,4 +119,12 @@ def recommend(run, mode):
     run.checkpoint("recommend", recommendation="(not implemented)")
 
 
-STAGES = [scope, plan, gather, synthesize, verify, panel, recommend]
+def skim(run, mode):
+    """Skim feed: one card per source from grounded, non-unsupported notes. Finite (15 max)."""
+    feed = build_feed(run, mode)
+    print(f"  [skim] {len(feed['cards'])} cards; dropped {feed['dropped_unsupported_notes']} "
+          "unsupported notes")
+    run.checkpoint("skim", feed_cards=len(feed["cards"]))
+
+
+STAGES = [scope, plan, gather, synthesize, verify, panel, recommend, skim]

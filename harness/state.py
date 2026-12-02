@@ -15,8 +15,12 @@ class Run:
     def checkpoint(self, stage, **artifacts):
         self.data["done"].append(stage)
         self.data.update(artifacts)
-        (self.dir / "state.json").write_text(json.dumps(self.data, indent=2), encoding="utf-8")
+        self.save()
         print(f"[checkpoint] {stage}")
+
+    def save(self):
+        """Persist run.data without marking a stage done (e.g. feed swipes)."""
+        (self.dir / "state.json").write_text(json.dumps(self.data, indent=2), encoding="utf-8")
 
     def has(self, stage):
         return stage in self.data["done"]

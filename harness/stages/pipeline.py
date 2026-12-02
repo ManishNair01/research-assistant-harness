@@ -1,27 +1,80 @@
 """The fixed pipeline. Each stage reads/writes the Run and checkpoints."""
+import json, re
 from harness.llm import ask, run_agent
 from harness.tools import build_gather_tools
+from harness.approval import request_approval
+
+
+def _lines(text):
+    """One item per line, leading bullets/numbering removed."""
+    return [re.sub(r"^\s*(?:[-*•]|\d+[.)])\s*", "", l).strip()
+            for l in text.splitlines() if l.strip()]
 
 
 def scope(run, mode):
-    out = ask("You scope research questions. Reply with 2-4 sub-questions, one per line.",
-              run.question)
-    subs = [l.strip("-* ").strip() for l in out.splitlines() if l.strip()]
+    """Instruction phase: what the run will research. Human approves the sub-questions."""
+    system = ("You scope research questions. Reply with 2-4 sub-questions, one per line, "
+              "no numbering or commentary.")
+
+    def propose(feedback=""):
+        user = run.question + (f"\n\nReviewer feedback on the previous attempt: {feedback}"
+                               if feedback else "")
+        return _lines(ask(system, user)), f"Question: {run.question}"
+
+    subs, summary = propose()
+    subs = request_approval(run, "scope", "Sub-questions (what this run will research)",
+                            subs, summary=summary, regenerate=propose)
     run.checkpoint("scope", subquestions=subs)
 
 
+def _parse_plan(text, subs):
+    """Model output -> (queries, stop). Falls back to sub-questions if JSON is bad."""
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        d = json.loads(m.group(0)) if m else {}
+    except json.JSONDecodeError:
+        d = {}
+    queries = [q.strip() for q in d.get("queries", []) if isinstance(q, str) and q.strip()]
+    stop = d.get("stop") or {}
+    stop = {"target_notes": int(stop.get("target_notes", 10)),
+            "max_searches": int(stop.get("max_searches", max(len(queries), 6)))}
+    return (queries or list(subs)), stop
+
+
 def plan(run, mode):
-    # TODO: turn subquestions into concrete search queries + a stop condition.
-    run.checkpoint("plan", queries=run.data["subquestions"])
+    """Planning phase: concrete search queries + stop condition. Human approves."""
+    subs = run.data["subquestions"]
+    system = ("You plan a literature search. For the sub-questions given, write 1-2 concrete "
+              "keyword search queries each (short, as you'd type into an academic search "
+              "engine) and a stop condition. Reply with ONLY JSON: "
+              '{"queries": ["..."], "stop": {"target_notes": 10, "max_searches": 8}}')
+    state = {}
+
+    def propose(feedback=""):
+        user = "Sub-questions:\n" + "\n".join(subs) + (
+            f"\n\nReviewer feedback on the previous plan: {feedback}" if feedback else "")
+        queries, state["stop"] = _parse_plan(ask(system, user), subs)
+        s = state["stop"]
+        return queries, (f"Stop when {s['target_notes']} grounded notes are saved "
+                         f"or after {s['max_searches']} searches.")
+
+    queries, summary = propose()
+    queries = request_approval(run, "plan", "Search plan (queries the agent will run)",
+                               queries, summary=summary, regenerate=propose)
+    run.checkpoint("plan", queries=queries, stop=state["stop"])
 
 
 def gather(run, mode):
     tools, handlers = build_gather_tools(run)
-    system = ("You are a research gatherer. Use search_papers, then save_note for each "
-              "useful finding. Every note needs a verbatim quote. Aim for ~10 notes "
-              "across the sub-questions, then stop and say DONE.")
-    run_agent(system, "Sub-questions:\n" + "\n".join(run.data["queries"]),
-              tools, handlers, max_steps=15)
+    stop = run.data.get("stop", {"target_notes": 10, "max_searches": 8})
+    system = ("You are a research gatherer. Run the APPROVED search queries with "
+              "search_papers (you may refine them slightly), then save_note for each useful "
+              "finding. Every note needs a verbatim quote. Stop and say DONE once "
+              f"{stop['target_notes']} notes are saved or after {stop['max_searches']} searches.")
+    user = ("Sub-questions:\n" + "\n".join(run.data["subquestions"]) +
+            "\n\nApproved queries:\n" + "\n".join(run.data["queries"]))
+    # each search usually takes a step plus note-saving steps; cap the loop accordingly
+    run_agent(system, user, tools, handlers, max_steps=stop["max_searches"] * 2 + 4)
     run.checkpoint("gather", n_notes=len(run.notes()))
 
 

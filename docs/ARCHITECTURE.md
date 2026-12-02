@@ -5,8 +5,8 @@
 ## Pipeline
 ```
 question + mode
-  -> scope        2-4 sub-questions
-  -> plan         concrete queries + stop condition            (TODO)
+  -> scope        2-4 sub-questions                            [HUMAN APPROVAL]
+  -> plan         concrete queries + stop condition            [HUMAN APPROVAL]
   -> gather       tool loop: search_papers -> save_note        (notes on disk)
   -> synthesize   report from NOTES ONLY, cites [note-id]
   -> panel        persona critiques of the draft               (TODO)
@@ -22,6 +22,7 @@ A checkpoint (`runs/<id>/state.json`) is written after every stage; `python main
 | Loop | `harness/llm.py` | `run_agent`: model -> tools -> results -> repeat, capped by `max_steps` |
 | Memory | `harness/state.py` | `notes.jsonl` (grounded findings) + `state.json` (stage artifacts) |
 | Guardrails | pipeline + tools | verbatim-quote notes, notes-only synthesis, verifier pass, bias test, human approval before spend/publish |
+| Approval | `harness/approval.py` | human gate after scope + plan: approve / edit / regenerate with feedback / quit; logged in `state.json` `approvals` (`HARNESS_AUTO_APPROVE=1` or no TTY = logged as `auto`) |
 | Modes | `modes/*.yaml` | sources, persona panel, report template |
 
 ## Grounding (the hard part)

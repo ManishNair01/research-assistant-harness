@@ -4,7 +4,7 @@ from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
-MODEL = os.getenv("HARNESS_MODEL", "anthropic/claude-sonnet-4.5")
+MODEL = os.getenv("HARNESS_MODEL", "deepseek/deepseek-v4.1-flash")
 _client = None
 
 

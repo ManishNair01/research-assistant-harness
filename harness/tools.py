@@ -1,5 +1,6 @@
 """Tools the gather agent can call. One real tool now: Semantic Scholar search."""
-import os, time
+import os, time, json, hashlib
+from pathlib import Path
 import httpx
 
 SEARCH_PAPERS = {
@@ -23,34 +24,101 @@ SAVE_NOTE = {
 }
 
 
-def search_papers(query, max_results=5):
-    """Semantic Scholar Graph API. Optional S2_API_KEY env var raises rate limits."""
+CACHE_DIR = Path(".cache/search")
+
+
+def _cache_path(query, n):
+    key = hashlib.sha1(f"{query.strip().lower()}|{n}".encode()).hexdigest()[:16]
+    return CACHE_DIR / f"{key}.json"
+
+
+def _s2_search(query, n):
+    """Semantic Scholar Graph API. Optional S2_API_KEY raises rate limits.
+    Returns normalized papers, or raises RuntimeError after retries."""
     headers = {"x-api-key": os.environ["S2_API_KEY"]} if os.getenv("S2_API_KEY") else {}
-    for attempt in range(5):
+    for attempt in range(3):
         try:
             r = httpx.get("https://api.semanticscholar.org/graph/v1/paper/search",
                           headers=headers, timeout=30,
-                          params={"query": query, "limit": max_results,
+                          params={"query": query, "limit": n,
                                   "fields": "title,abstract,year,url,authors,venue,citationCount"})
         except httpx.TransportError:  # S2 sometimes resets connections when throttling
-            time.sleep(3 * (attempt + 1))
+            time.sleep(2 * (attempt + 1))
             continue
-        if r.status_code == 429:  # unauthenticated rate limit: back off and retry
-            time.sleep(3 * (attempt + 1))
+        if r.status_code == 429:
+            time.sleep(2 * (attempt + 1))
             continue
         r.raise_for_status()
-        break
-    else:
-        return "ERROR: rate limited by Semantic Scholar, try again later"
+        return [{"title": p["title"], "url": p["url"], "year": p.get("year"),
+                 "venue": p.get("venue"), "citations": p.get("citationCount"),
+                 "authors": [a["name"] for a in p.get("authors", [])[:5]],
+                 "abstract": p.get("abstract"), "source": "semantic_scholar"}
+                for p in r.json().get("data", [])]
+    raise RuntimeError("Semantic Scholar unavailable (rate limited or connection reset)")
+
+
+def _openalex_abstract(inv):
+    """OpenAlex stores abstracts as an inverted index {word: [positions]}."""
+    if not inv:
+        return None
+    words = {}
+    for w, positions in inv.items():
+        for i in positions:
+            words[i] = w
+    return " ".join(words[i] for i in sorted(words))
+
+
+def _openalex_search(query, n):
+    for attempt in range(3):
+        try:
+            r = httpx.get("https://api.openalex.org/works", timeout=30, follow_redirects=True,
+                          params={"search": query, "per-page": n})
+            break
+        except httpx.TransportError:  # intermittent connection resets
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+    r.raise_for_status()
     out = []
-    for p in r.json().get("data", []):
+    for w in r.json().get("results", []):
+        loc = w.get("primary_location") or {}
+        venue = (loc.get("source") or {}).get("display_name")
+        out.append({"title": w.get("title"), "url": w.get("doi") or w.get("id"),
+                    "year": w.get("publication_year"), "venue": venue,
+                    "citations": w.get("cited_by_count"),
+                    "authors": [a["author"]["display_name"] for a in w.get("authorships", [])[:5]],
+                    "abstract": _openalex_abstract(w.get("abstract_inverted_index")),
+                    "source": "openalex"})
+    return out
+
+
+def search_papers(query, max_results=5):
+    """Disk cache -> Semantic Scholar -> OpenAlex fallback. Errors are never cached."""
+    cp = _cache_path(query, max_results)
+    if cp.exists():
+        papers = json.loads(cp.read_text(encoding="utf-8"))
+    else:
+        papers, errors = None, []
+        for name, fn in (("semantic_scholar", _s2_search), ("openalex", _openalex_search)):
+            try:
+                papers = fn(query, max_results)
+                break
+            except Exception as e:
+                errors.append(f"{name}: {type(e).__name__}")
+                print(f"  [search] {name} failed, trying next source")
+        if papers is None:
+            return "ERROR: all paper sources failed (" + "; ".join(errors) + ")"
+        if papers:  # don't cache empty results
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            cp.write_text(json.dumps(papers, indent=1), encoding="utf-8")
+    out = []
+    for p in papers:
         if not p.get("abstract"):
             continue  # nothing quotable
-        authors = ", ".join(a["name"] for a in p.get("authors", [])[:5])
         out.append(f"TITLE: {p['title']}\nURL: {p['url']}\n"
-                   f"YEAR: {p.get('year')} VENUE: {p.get('venue')} "
-                   f"CITATIONS: {p.get('citationCount')}\n"
-                   f"AUTHORS: {authors}\nABSTRACT: {p['abstract']}")
+                   f"YEAR: {p['year']} VENUE: {p['venue']} CITATIONS: {p['citations']} "
+                   f"(via {p['source']})\n"
+                   f"AUTHORS: {', '.join(p['authors'])}\nABSTRACT: {p['abstract']}")
     return "\n\n".join(out) or "no results"
 
 # TODO: fetch_paper(url) -> full text (PDF) so quotes can come from the body, not just abstracts.

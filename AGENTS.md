@@ -34,8 +34,8 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 - Write files with UTF-8 explicitly.
 
 ## Status
-Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, gather, synthesize.
-Stubs (TODO in code): plan, panel, verify, recommend.
+Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, plan, gather, synthesize, human approval gates on scope + plan (`harness/approval.py`).
+Stubs (TODO in code): panel, verify, recommend.
 Next (in order): quote-substring check in `save_note` -> separate verifier pass -> panel critiques -> recommendation -> full-text `fetch_paper` -> bias test -> Streamlit live link -> products mode.
 Not yet verified end to end (no `OPENROUTER_API_KEY` was available when scaffolded).
 

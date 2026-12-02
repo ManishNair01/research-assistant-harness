@@ -36,8 +36,8 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 - Write files with UTF-8 explicitly.
 
 ## Status
-Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, plan, gather, synthesize, human approval gates on scope + plan (`harness/approval.py`).
-Stubs (TODO in code): verify, panel, recommend.
+Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, plan, gather, synthesize, verify (`harness/verifier.py`, per-sentence verdicts, `py -m tests.test_verifier`), human approval gates on scope + plan (`harness/approval.py`).
+Stubs (TODO in code): panel, recommend.
 **Shipping plan: `docs/PLAN.md`** (6 features, timeline, split, demo script). Feature freeze 18:15.
 Next (in order): quote-substring check in `save_note` (via `runs/<id>/fetched.jsonl`) + abstain (<3 notes) + sources list -> verifier (per-sentence JSON verdicts, trust score) -> panel -> decision (3 directions, persona scores 1-5) -> evidence meter -> bias test (`evals/bias_test.py`) -> Streamlit live link. Stretch: products mode (Tavily).
 Cut: full-text `fetch_paper`, subagents, async runs, LLM-judge evals, Likert scoring.

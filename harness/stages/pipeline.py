@@ -3,6 +3,7 @@ import json, re
 from harness.llm import ask, run_agent
 from harness.tools import build_gather_tools
 from harness.approval import request_approval
+from harness.verifier import verify_draft
 
 
 def _lines(text):
@@ -95,9 +96,11 @@ def panel(run, mode):
 
 
 def verify(run, mode):
-    # TODO(core): for each [note-id] citation in the draft, a SEPARATE ask() judges whether
-    # the note's quote supports the sentence. Flag/remove unsupported claims.
-    run.checkpoint("verify", flagged=[], final=run.data["draft"])
+    """Separate-pass citation check; unsupported sentences removed, partial ones flagged."""
+    final, results, stats = verify_draft(run.data["draft"], run.notes())
+    flagged = [r for r in results if r["verdict"] != "supported"]
+    print(f"  [verify] {stats['trust']}; removed {stats['unsupported']}")
+    run.checkpoint("verify", final=final, verdicts=results, flagged=flagged, trust=stats)
 
 
 def recommend(run, mode):

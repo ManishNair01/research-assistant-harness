@@ -1,5 +1,5 @@
 """Tools the gather agent can call. One real tool now: Semantic Scholar search."""
-import os, time, json, hashlib
+import os, time, json, hashlib, threading
 from pathlib import Path
 import httpx
 
@@ -26,6 +26,19 @@ SAVE_NOTE = {
 
 CACHE_DIR = Path(".cache/search")
 _s2_disabled_until = 0.0
+_s2_lock = threading.Lock()
+_s2_last_call = 0.0
+S2_MIN_INTERVAL = 1.2  # S2 key limit is 1 req/s across all endpoints; stay safely under
+
+
+def _s2_throttle():
+    """Block until at least S2_MIN_INTERVAL has passed since the previous S2 request."""
+    global _s2_last_call
+    with _s2_lock:
+        wait = _s2_last_call + S2_MIN_INTERVAL - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _s2_last_call = time.time()
 
 
 def _cache_path(query, n):
@@ -44,6 +57,7 @@ def _s2_search(query, n):
     # Unauthenticated S2 is shared-pool and 429s constantly: one try, no sleeping.
     attempts = 3 if key else 1
     for attempt in range(attempts):
+        _s2_throttle()  # applies to retries too
         try:
             r = httpx.get("https://api.semanticscholar.org/graph/v1/paper/search",
                           headers=headers, timeout=30,

@@ -1,0 +1,2327 @@
+{
+ "question": "How effective is retrieval-augmented generation at reducing hallucinations in LLMs?",
+ "mode": "papers",
+ "runs": [
+  "1796208820",
+  "1796209295",
+  "1796209476",
+  "1796213499",
+  "e2e_fix2",
+  "e2e_fix3",
+  "e2e_fix4"
+ ],
+ "status": "ok",
+ "method": "bge-small-en-v1.5 embeddings · cosine kNN (k=3, ≥0.55) · agglomerative clustering · PCA-3D · c-TF-IDF + LLM names",
+ "stats": {
+  "notes": 36,
+  "concepts": 6,
+  "sources": 33,
+  "cross_source_links": 85,
+  "excluded_unsupported": 0
+ },
+ "nodes": [
+  {
+   "id": "c:0",
+   "type": "concept",
+   "label": "Retrieval evidence calibration",
+   "keywords": [
+    "retrieval",
+    "hallucinations",
+    "evidence",
+    "information",
+    "rag"
+   ],
+   "weight": 13,
+   "notes": 13,
+   "x": 42.7,
+   "y": 15.8,
+   "z": 52.5
+  },
+  {
+   "id": "c:1",
+   "type": "concept",
+   "label": "RAG hallucination rate",
+   "keywords": [
+    "hallucination",
+    "rate",
+    "relative",
+    "rag",
+    "hr"
+   ],
+   "weight": 7,
+   "notes": 8,
+   "x": 87.7,
+   "y": -9.1,
+   "z": -67.7
+  },
+  {
+   "id": "c:2",
+   "type": "concept",
+   "label": "Reranker generation quality",
+   "keywords": [
+    "faithfulness",
+    "quality",
+    "hallucinations",
+    "reranker",
+    "generation"
+   ],
+   "weight": 6,
+   "notes": 6,
+   "x": -79.4,
+   "y": -110.4,
+   "z": 0.1
+  },
+  {
+   "id": "c:3",
+   "type": "concept",
+   "label": "Retrieval accuracy variation",
+   "keywords": [
+    "retrieval",
+    "accuracy",
+    "average",
+    "rag",
+    "performance variation"
+   ],
+   "weight": 4,
+   "notes": 5,
+   "x": -102.2,
+   "y": 56.8,
+   "z": 1.7
+  },
+  {
+   "id": "c:4",
+   "type": "concept",
+   "label": "RAG answer attribution",
+   "keywords": [
+    "attribution",
+    "answer",
+    "rag",
+    "accuracy",
+    "straightforward"
+   ],
+   "weight": 2,
+   "notes": 2,
+   "x": -47.0,
+   "y": 88.6,
+   "z": -70.1
+  },
+  {
+   "id": "c:5",
+   "type": "concept",
+   "label": "Retrieval architecture synthesis",
+   "keywords": [
+    "retrieval architecture",
+    "synthesis",
+    "model",
+    "domain",
+    "upstream configurations"
+   ],
+   "weight": 2,
+   "notes": 2,
+   "x": -87.9,
+   "y": 33.9,
+   "z": -4.8
+  },
+  {
+   "id": "s:1",
+   "type": "source",
+   "label": "Hallucination‐Free? Assessing the Reliability of Leading AI Legal Research Tools (2025)",
+   "title": "Hallucination‐Free? Assessing the Reliability of Leading AI Legal Research Tools",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.1111/jels.12413",
+   "stance": null,
+   "notes": 1,
+   "x": 121.6,
+   "y": -70.4,
+   "z": -10.3
+  },
+  {
+   "id": "s:2",
+   "type": "source",
+   "label": "Hallucination Mitigation for Retrieval-Augmented Large Language Models: A Review",
+   "title": "Hallucination Mitigation for Retrieval-Augmented Large Language Models: A Review",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.3390/math13050856",
+   "stance": null,
+   "notes": 1,
+   "x": 77.2,
+   "y": -62.9,
+   "z": 106.1
+  },
+  {
+   "id": "s:3",
+   "type": "source",
+   "label": "Re3: Relevance & Recency Retrieval for Mitigating Temporal Hallucination",
+   "title": "Re3: Relevance & Recency Retrieval for Mitigating Temporal Hallucination",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/v1/2026.acl-long.1180",
+   "stance": null,
+   "notes": 1,
+   "x": -131.9,
+   "y": -50.2,
+   "z": -13.4
+  },
+  {
+   "id": "s:4",
+   "type": "source",
+   "label": "Retrieval-Augmented Generation (RAG) in Healthcare: A Comprehensive Review (2025)",
+   "title": "Retrieval-Augmented Generation (RAG) in Healthcare: A Comprehensive Review",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.3390/ai6090226",
+   "stance": null,
+   "notes": 1,
+   "x": -51.4,
+   "y": 91.2,
+   "z": 49.1
+  },
+  {
+   "id": "s:5",
+   "type": "source",
+   "label": "Retrieval Augmentation Reduces Hallucination in Conversation",
+   "title": "Retrieval Augmentation Reduces Hallucination in Conversation",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/v1/2021.findings-emnlp.320",
+   "stance": null,
+   "notes": 1,
+   "x": -17.5,
+   "y": -200.0,
+   "z": 35.8
+  },
+  {
+   "id": "s:6",
+   "type": "source",
+   "label": "Retrieval-Augmented Generation for Commercial Proposal Management in the Electrical Sector: An Engineering Project Management Evaluation",
+   "title": "Retrieval-Augmented Generation for Commercial Proposal Management in the Electrical Sector: An Engineering Project Management Evaluation",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.37811/cl_rcm.v10i4.25662",
+   "stance": null,
+   "notes": 1,
+   "x": 89.1,
+   "y": 32.5,
+   "z": -168.7
+  },
+  {
+   "id": "s:7",
+   "type": "source",
+   "label": "Design and Deployment of Custom GPT Solutions Using Azure OpenAI Service",
+   "title": "Design and Deployment of Custom GPT Solutions Using Azure OpenAI Service",
+   "year": null,
+   "kind": "paper",
+   "url": "https://www.semanticscholar.org/paper/ee3ffd5180fb96d281ba8d8548536682e5978ef5",
+   "stance": null,
+   "notes": 1,
+   "x": 70.1,
+   "y": 7.0,
+   "z": -97.4
+  },
+  {
+   "id": "s:8",
+   "type": "source",
+   "label": "A Comparative Evaluation of Hallucination Detection Methods for RAG Systems",
+   "title": "A Comparative Evaluation of Hallucination Detection Methods for RAG Systems",
+   "year": null,
+   "kind": "paper",
+   "url": "https://openalex.org/W7165432729",
+   "stance": null,
+   "notes": 1,
+   "x": 80.9,
+   "y": -3.7,
+   "z": -101.9
+  },
+  {
+   "id": "s:9",
+   "type": "source",
+   "label": "Corrective Retrieval Augmented Generation (2026)",
+   "title": "Corrective Retrieval Augmented Generation",
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/2026.findings-aacl.151",
+   "stance": null,
+   "notes": 1,
+   "x": -99.5,
+   "y": 98.3,
+   "z": 27.0
+  },
+  {
+   "id": "s:10",
+   "type": "source",
+   "label": "Disentangling Faithfulness Hallucinations in Retrieval-Augmented Generation: A Systematic Benchmark and Analysis",
+   "title": "Disentangling Faithfulness Hallucinations in Retrieval-Augmented Generation: A Systematic Benchmark and Analysis",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.1007/s10994-026-07121-y",
+   "stance": null,
+   "notes": 1,
+   "x": -58.5,
+   "y": -43.6,
+   "z": 46.6
+  },
+  {
+   "id": "s:11",
+   "type": "source",
+   "label": "Evidence-Calibrated RAG for Unanswerable Question Answering: Retrieval Coverage, Abstention Calibration, and Hallucination-Proxy Analysis on SQuAD 2.0 (2025)",
+   "title": "Evidence-Calibrated RAG for Unanswerable Question Answering: Retrieval Coverage, Abstention Calibration, and Hallucination-Proxy Analysis on SQuAD 2.0",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.51903/jtie.v4i2.536",
+   "stance": null,
+   "notes": 1,
+   "x": 86.2,
+   "y": 47.3,
+   "z": -0.5
+  },
+  {
+   "id": "s:12",
+   "type": "source",
+   "label": "Building a Reliable Retrieval-Augmented Generation (RAG) System with Hallucination Awareness (2026)",
+   "title": "Building a Reliable Retrieval-Augmented Generation (RAG) System with Hallucination Awareness",
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://openalex.org/W7203956628",
+   "stance": null,
+   "notes": 1,
+   "x": -6.2,
+   "y": -2.4,
+   "z": 68.6
+  },
+  {
+   "id": "s:13",
+   "type": "source",
+   "label": "Domain-Partitioned Retrieval as a Hallucination Mitigation Strategy in Conversational RAG: The PC-RAG Architecture (2026)",
+   "title": "Domain-Partitioned Retrieval as a Hallucination Mitigation Strategy in Conversational RAG: The PC-RAG Architecture",
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://doi.org/10.21203/rs.3.rs-9334334/v1",
+   "stance": null,
+   "notes": 2,
+   "x": -44.8,
+   "y": 3.6,
+   "z": 49.1
+  },
+  {
+   "id": "s:14",
+   "type": "source",
+   "label": "CRAG - Comprehensive RAG Benchmark (2024)",
+   "title": "CRAG - Comprehensive RAG Benchmark",
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://doi.org/10.52202/079017-0335",
+   "stance": null,
+   "notes": 1,
+   "x": -53.3,
+   "y": 36.8,
+   "z": -134.6
+  },
+  {
+   "id": "s:15",
+   "type": "source",
+   "label": "Abstention vs. Hallucination: Benchmarking LLM Source Attribution for Scientific Citations (2024)",
+   "title": "Abstention vs. Hallucination: Benchmarking LLM Source Attribution for Scientific Citations",
+   "year": 2024,
+   "kind": "paper",
+   "url": "https://doi.org/10.48550/arxiv.2405.02228",
+   "stance": "mixed",
+   "notes": 2,
+   "x": 75.3,
+   "y": -27.1,
+   "z": -26.2
+  },
+  {
+   "id": "s:16",
+   "type": "source",
+   "label": "Detecting and Repairing Hallucinations in Retrieval-Augmented Generation",
+   "title": "Detecting and Repairing Hallucinations in Retrieval-Augmented Generation",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.48550/arxiv.2608.29307",
+   "stance": null,
+   "notes": 1,
+   "x": -80.4,
+   "y": 41.6,
+   "z": 20.2
+  },
+  {
+   "id": "s:17",
+   "type": "source",
+   "label": "Facet-Level Tracing of Evidence Uncertainty and Hallucination in RAG",
+   "title": "Facet-Level Tracing of Evidence Uncertainty and Hallucination in RAG",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.48550/arxiv.2604.09174",
+   "stance": null,
+   "notes": 1,
+   "x": 76.2,
+   "y": -27.2,
+   "z": 55.2
+  },
+  {
+   "id": "s:18",
+   "type": "source",
+   "label": "Legal RAG Error Decomposition: Predicting Retrieval Failure, Reasoning Failure, and Hallucination Risk on Legal RAG Bench (2026)",
+   "title": "Legal RAG Error Decomposition: Predicting Retrieval Failure, Reasoning Failure, and Hallucination Risk on Legal RAG Bench",
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://openalex.org/W7215757701",
+   "stance": "mixed",
+   "notes": 2,
+   "x": -99.6,
+   "y": 97.1,
+   "z": -12.7
+  },
+  {
+   "id": "s:19",
+   "type": "source",
+   "label": "When Does Uncertainty Measure RAG Hallucination Risk?",
+   "title": "When Does Uncertainty Measure RAG Hallucination Risk?",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.48550/arxiv.2610.22615",
+   "stance": null,
+   "notes": 1,
+   "x": 13.3,
+   "y": 89.9,
+   "z": 84.5
+  },
+  {
+   "id": "s:20",
+   "type": "source",
+   "label": "Hallucination in Large Language Models and Retrieval-Augmented Generation: Mechanisms, Mitigation, and Evaluation",
+   "title": "Hallucination in Large Language Models and Retrieval-Augmented Generation: Mechanisms, Mitigation, and Evaluation",
+   "year": null,
+   "kind": "paper",
+   "url": "https://www.semanticscholar.org/paper/d6a5428f1113053caa1f3dee56961dcb1fceb3b7",
+   "stance": null,
+   "notes": 1,
+   "x": -40.7,
+   "y": 140.5,
+   "z": -5.6
+  },
+  {
+   "id": "s:21",
+   "type": "source",
+   "label": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+   "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.1609/aaai.v38i16.29728",
+   "stance": null,
+   "notes": 1,
+   "x": 75.2,
+   "y": 32.9,
+   "z": 24.9
+  },
+  {
+   "id": "s:22",
+   "type": "source",
+   "label": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability (2025)",
+   "title": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.48550/arxiv.2410.11414",
+   "stance": null,
+   "notes": 1,
+   "x": 108.6,
+   "y": 65.1,
+   "z": 60.0
+  },
+  {
+   "id": "s:23",
+   "type": "source",
+   "label": "Cross-Lingual RAG for Question Answering with Confidence-Aware Hallucination Detection",
+   "title": "Cross-Lingual RAG for Question Answering with Confidence-Aware Hallucination Detection",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.52710/ijse.6581",
+   "stance": null,
+   "notes": 1,
+   "x": 105.2,
+   "y": -44.7,
+   "z": -50.8
+  },
+  {
+   "id": "s:24",
+   "type": "source",
+   "label": "Evaluating retriever reranker pairings in RAG based on quality and efficiency trade-offs",
+   "title": "Evaluating retriever reranker pairings in RAG based on quality and efficiency trade-offs",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.1007/s10791-026-10156-3",
+   "stance": null,
+   "notes": 1,
+   "x": -175.9,
+   "y": -74.3,
+   "z": -34.9
+  },
+  {
+   "id": "s:25",
+   "type": "source",
+   "label": "RAG Components Are Not Independently Rankable",
+   "title": "RAG Components Are Not Independently Rankable",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/2026.docinsights-1.22",
+   "stance": null,
+   "notes": 1,
+   "x": -80.7,
+   "y": 44.4,
+   "z": -19.7
+  },
+  {
+   "id": "s:26",
+   "type": "source",
+   "label": "Evidence-Grounded RAG for Cloud-Native DevOps: Hallucination-Resistant AIOps Question Answering over Private Operations Documents",
+   "title": "Evidence-Grounded RAG for Cloud-Native DevOps: Hallucination-Resistant AIOps Question Answering over Private Operations Documents",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.69987/jacs.2024.40308",
+   "stance": null,
+   "notes": 1,
+   "x": 83.9,
+   "y": 61.0,
+   "z": -60.3
+  },
+  {
+   "id": "s:27",
+   "type": "source",
+   "label": "Enhancing Financial RAG with Agentic AI and Multi-HyDE: A Novel Approach to Knowledge Retrieval and Hallucination Reduction",
+   "title": "Enhancing Financial RAG with Agentic AI and Multi-HyDE: A Novel Approach to Knowledge Retrieval and Hallucination Reduction",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/v1/2025.finnlp-2.3",
+   "stance": null,
+   "notes": 1,
+   "x": 11.3,
+   "y": -142.2,
+   "z": -42.7
+  },
+  {
+   "id": "s:28",
+   "type": "source",
+   "label": "Optimizing RAG Pipelines for Arabic: A Systematic Analysis of Core Components",
+   "title": "Optimizing RAG Pipelines for Arabic: A Systematic Analysis of Core Components",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.48550/arxiv.2506.06339",
+   "stance": null,
+   "notes": 1,
+   "x": -177.5,
+   "y": -125.0,
+   "z": -9.6
+  },
+  {
+   "id": "s:29",
+   "type": "source",
+   "label": "SPR-RAG: Semantic Parsing Retriever-Enhanced Question Answering for Power Policy",
+   "title": "SPR-RAG: Semantic Parsing Retriever-Enhanced Question Answering for Power Policy",
+   "year": null,
+   "kind": "paper",
+   "url": "https://doi.org/10.3390/a18120802",
+   "stance": null,
+   "notes": 1,
+   "x": -58.0,
+   "y": -77.5,
+   "z": 5.4
+  },
+  {
+   "id": "s:30",
+   "type": "source",
+   "label": "A Retrieval-augmented Generation Framework with Retriever and Generator Modules for Enhancing Factual Consistency (2025)",
+   "title": "A Retrieval-augmented Generation Framework with Retriever and Generator Modules for Enhancing Factual Consistency",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.54254/2755-2721/2025.tj24496",
+   "stance": "supports",
+   "notes": 1,
+   "x": 11.6,
+   "y": -37.5,
+   "z": -47.4
+  },
+  {
+   "id": "s:31",
+   "type": "source",
+   "label": "Hyper-RAG: combating LLM hallucinations using hypergraph-driven retrieval-augmented generation (2026)",
+   "title": "Hyper-RAG: combating LLM hallucinations using hypergraph-driven retrieval-augmented generation",
+   "year": 2026,
+   "kind": "paper",
+   "url": "https://doi.org/10.1038/s41467-026-71411-1",
+   "stance": "supports",
+   "notes": 1,
+   "x": 11.6,
+   "y": 13.5,
+   "z": -24.3
+  },
+  {
+   "id": "s:32",
+   "type": "source",
+   "label": "HalluLens: LLM Hallucination Benchmark (2025)",
+   "title": "HalluLens: LLM Hallucination Benchmark",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/v1/2025.acl-long.1176",
+   "stance": "contradicts",
+   "notes": 1,
+   "x": 130.9,
+   "y": -1.2,
+   "z": 104.4
+  },
+  {
+   "id": "s:33",
+   "type": "source",
+   "label": "Astute RAG: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models (2025)",
+   "title": "Astute RAG: Overcoming Imperfect Retrieval Augmentation and Knowledge Conflicts for Large Language Models",
+   "year": 2025,
+   "kind": "paper",
+   "url": "https://doi.org/10.18653/v1/2025.acl-long.1476",
+   "stance": "contradicts",
+   "notes": 1,
+   "x": 16.6,
+   "y": 13.4,
+   "z": 113.8
+  },
+  {
+   "id": "n:1796208820/note-1",
+   "type": "note",
+   "label": "RAG-based legal research tools still hallucinate 17%–33% of the time despite provider claims of eliminating hallucinations, though this is reduced relative to general-purpose chatbots (GPT-4).",
+   "quote": "While hallucinations are reduced relative to general‐purpose chatbots (GPT‐4), we find that the AI research tools made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI‐Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time.",
+   "source": "s:1",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 121.6,
+   "y": -70.4,
+   "z": -10.3
+  },
+  {
+   "id": "n:1796208820/note-2",
+   "type": "note",
+   "label": "Hallucinations in retrieval-augmented LLMs arise from different sub-tasks in both the retrieval and generation phases, so mitigation techniques must target each phase.",
+   "quote": "We first examine the causes of hallucinations from different sub-tasks in the retrieval and generation phases. Then, we provide a comprehensive overview of corresponding hallucination mitigation techniques, offering a targeted and complete framework for addressing hallucinations in retrieval-augmented LLMs.",
+   "source": "s:2",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 77.2,
+   "y": -62.9,
+   "z": 106.1
+  },
+  {
+   "id": "n:1796208820/note-3",
+   "type": "note",
+   "label": "Incorporating relevance and recency via a Time-Aware Dual Relevance Encoder and Conflict-Aware Recency Filter improves generation accuracy by an average of 9.7% (up to 25.2% on dynamic tasks), mitigating temporal hallucinations from outdated documents.",
+   "quote": "Experiments on three public benchmarks and Re 2 Bench demonstrate that Re 3 consistently outperforms the strongest baselines by an average of 9.7% in generation accuracy, with gains of up to 25.2% on challenging dynamic tasks, while demonstrating robustness across diverse RAG settings.",
+   "source": "s:3",
+   "cluster": "c:3",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -131.9,
+   "y": -50.2,
+   "z": -13.4
+  },
+  {
+   "id": "n:1796208820/note-4",
+   "type": "note",
+   "label": "In healthcare RAG, persistent challenges include retrieval noise (irrelevant/low-quality retrieved information), domain shift, generation latency, and limited explainability.",
+   "quote": "Persistent challenges are identified, including retrieval noise (irrelevant or low-quality retrieved information), domain shift (performance degradation when models are applied to data distributions different from their training set), generation latency, and limited explainability.",
+   "source": "s:4",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -51.4,
+   "y": 91.2,
+   "z": 49.1
+  },
+  {
+   "id": "n:1796208820/note-5",
+   "type": "note",
+   "label": "Neural retrieval-in-the-loop architectures substantially reduce knowledge hallucination in state-of-the-art chatbots, as verified by human evaluations.",
+   "quote": "The models exhibit open-domain conversational capabilities, generalize effectively to scenarios not within the training data, and, as verified by human evaluations, substantially reduce the well-known problem of knowledge hallucination in state-of-the-art chatbots.",
+   "source": "s:5",
+   "cluster": "c:2",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -17.5,
+   "y": -200.0,
+   "z": 35.8
+  },
+  {
+   "id": "n:1796208820/note-6",
+   "type": "note",
+   "label": "A deployed RAG assistant reduced information processing lead time ~90% (2–30 min to 1–2 min) with a zero hallucination rate and ~90% operating-cost saving per cycle.",
+   "quote": "the RAG assistant reduced information processing lead time from a manual range of 2–30 minutes down to a predictable 1–2 minutes (a cycle-time reduction of approximately 90%), while maintaining a zero hallucination rate and generating a projected operating-cost saving of nearly 90% per cycle.",
+   "source": "s:6",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": 89.1,
+   "y": 32.5,
+   "z": -168.7
+  },
+  {
+   "id": "n:1796208820/note-7",
+   "type": "note",
+   "label": "In an enterprise Azure OpenAI benchmark, RAG achieved the optimal balance between factual grounding and cost efficiency, reducing hallucination by over 70% relative to baseline.",
+   "quote": "RAG achieved the optimal balance between factual grounding and cost efficiency, reducing hallucination by over 70% relative to baseline.",
+   "source": "s:7",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": 70.1,
+   "y": 7.0,
+   "z": -97.4
+  },
+  {
+   "id": "n:1796208820/note-8",
+   "type": "note",
+   "label": "For RAG hallucination detection, a lightweight classifier-based method offers substantially reduced detection latency and cost compared to prompt-based LLM-as-a-Judge, which has the best AUROC.",
+   "quote": "In contrast, a lightweight classifier-based method achieves slightly lower detection performance but offers substantially reduced detection latency and cost.",
+   "source": "s:8",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 80.9,
+   "y": -3.7,
+   "z": -101.9
+  },
+  {
+   "id": "n:1796208820/note-9",
+   "type": "note",
+   "label": "RAG relies heavily on the relevance of retrieved documents; when retrieval goes wrong, generation quality degrades, motivating corrective retrieval approaches.",
+   "quote": "Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong.",
+   "source": "s:9",
+   "cluster": "c:3",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -99.5,
+   "y": 98.3,
+   "z": 27.0
+  },
+  {
+   "id": "n:1796208820/note-10",
+   "type": "note",
+   "label": "Faithfulness hallucinations in RAG were benchmarked across three small-to-mid-sized (2B–8B) open-weight LLMs with sparse, dense, and hybrid retrieval and score-based/rank-based fusion, disentangling retrieval versus generation errors.",
+   "quote": "We analyze three small-to-mid-sized (2B-8B) open-weight LLMs in combination with multiple retrieval strategies, including sparse, dense, and hybrid approaches, as well as score-based and rank-based fusion techniques, enabling a comprehensive assessment of retrieval-generation interactions.",
+   "source": "s:10",
+   "cluster": "c:2",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -58.5,
+   "y": -43.6,
+   "z": 46.6
+  },
+  {
+   "id": "n:1796209295/note-1",
+   "type": "note",
+   "label": "Retrieval coverage alone is insufficient to prevent hallucinations in RAG; evidence calibration is also needed. A calibrated evidence-sufficiency approach reduced the hallucination-proxy rate from 77.80% while improving F1.",
+   "quote": "The findings demonstrate that retrieval coverage alone is insufficient to prevent hallucinations and highlight the need for stronger evidence calibration in trustworthy RAG systems.",
+   "source": "s:11",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 86.2,
+   "y": 47.3,
+   "z": -0.5
+  },
+  {
+   "id": "n:1796209295/note-2",
+   "type": "note",
+   "label": "Stronger retrieval metrics do not always lead to proportional improvements in answer correctness or faithfulness; hallucination-aware RAG must be treated as a pipeline-level problem.",
+   "quote": "However, the experiments also showed that stronger retrieval metrics did not always lead to proportional improvements in answer correctness or faithfulness.",
+   "source": "s:12",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -6.2,
+   "y": -2.4,
+   "z": 68.6
+  },
+  {
+   "id": "n:1796209295/note-3",
+   "type": "note",
+   "label": "In enterprise document retrieval, a primary cause of RAG hallucination is context window contamination: single-pass retrieval aggregates chunks from semantically heterogeneous domains, producing coherent but factually unstable responses. Domain-partitioned retrieval reduced false-positive chunk inclusion by 51%.",
+   "quote": "We argue that the primary cause in enterprise document retrieval is context window contamination: single-pass retrieval aggregates chunks from semantically heterogeneous domains, forcing the synthesis model to reason over a noisy cross-domain context and producing coherent but factually unstable responses.",
+   "source": "s:13",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": 5.5,
+   "y": -16.3,
+   "z": 88.0
+  },
+  {
+   "id": "n:1796209295/note-4",
+   "type": "note",
+   "label": "CRAG is a factual QA benchmark of 4,409 question-answer pairs across five domains and eight question categories. Most advanced LLMs achieve ≤34% accuracy; straightforward RAG improves to 44%; state-of-the-art industry RAG solutions answer only 63% of questions without hallucination. Accuracy is much lower for facts with higher dynamism, lower popularity, or higher complexity.",
+   "quote": "Whereas most advanced LLMs achieve <=34% accuracy on CRAG, adding RAG in a straightforward manner improves the accuracy only to 44%. State-of-the-art industry RAG solutions only answer 63% of questions without any hallucination.",
+   "source": "s:14",
+   "cluster": "c:4",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -53.3,
+   "y": 36.8,
+   "z": -134.6
+  },
+  {
+   "id": "n:1796209295/note-5",
+   "type": "note",
+   "label": "The REASONS benchmark proposes a dual-metric framework of Abstention Rate (AR) and Hallucination Rate (HR) to characterize the trade-off between reliability and responsiveness. Advanced RAG lowers HR relative to Naive RAG (65.4% vs. 87.6%) but reduces AR from 5.0% to 0%.",
+   "quote": "We propose a dual-metric framework consisting of Abstention Rate (AR) and Hallucination Rate (HR) to characterize the trade-off between reliability and responsiveness. Using author-attribution and title-attribution tasks, we evaluate proprietary and open-source LLMs under zero-context, metadata-augmented, cascaded metadata-augmented prompting (CMP), retrieval-augmented, and adversarial settings. Advanced RAG lowers HR relative to Naive RAG (65.4% vs. 87.6%) but reduces AR from 5.0% to 0%.",
+   "source": "s:15",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 17.2,
+   "y": -44.9,
+   "z": -22.3
+  },
+  {
+   "id": "n:1796209295/note-6",
+   "type": "note",
+   "label": "Grounding a model in retrieved text reduces unsupported statements but does not eliminate them, and a reader cannot distinguish a grounded sentence from an invented one. On the RAGTruth benchmark, 83.5% of answers annotated clean were also edited by repair strategies.",
+   "quote": "Grounding a model in retrieved text reduces unsupported statements but does not eliminate them, and a reader cannot tell a grounded sentence from an invented one.",
+   "source": "s:16",
+   "cluster": "c:3",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -80.4,
+   "y": 41.6,
+   "z": 20.2
+  },
+  {
+   "id": "n:1796209295/note-7",
+   "type": "note",
+   "label": "RAG hallucinations are driven less by retrieval accuracy and more by how retrieved evidence is integrated during generation. Recurring facet-level failure modes include evidence absence, evidence misalignment, and prior-driven overrides.",
+   "quote": "Our results demonstrate that hallucinations in RAG systems are driven less by retrieval accuracy and more by how retrieved evidence is integrated during generation, with facet-level analysis exposing systematic evidence override and misalignment patterns that remain hidden under answer-level evaluation.",
+   "source": "s:17",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 76.2,
+   "y": -27.2,
+   "z": 55.2
+  },
+  {
+   "id": "n:1796209295/note-8",
+   "type": "note",
+   "label": "In a legal RAG error-decomposition study, retrieval is the dominant source of performance variation: the best retriever reached 86.0% retrieval accuracy and 91.5% average RAG accuracy vs. 52-53% retrieval accuracy for weaker embedders. Generator choice changes groundedness and hallucination risk but does not offset weak retrieval.",
+   "quote": "Retrieval is the dominant source of performance variation: Kanon 2 Embedder reaches 86.0% retrieval accuracy and 91.5% average RAG accuracy, compared with 52.0% and 72.5% for Text Embedding 3 Large and 53.0% and 68.0% for Gemini Embedding 001. Generator choice changes groundedness and hallucination risk, but it does not offset weak retrieval.",
+   "source": "s:18",
+   "cluster": "c:3",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": -78.8,
+   "y": 80.5,
+   "z": -5.3
+  },
+  {
+   "id": "n:1796209295/note-9",
+   "type": "note",
+   "label": "Uncertainty only measures RAG hallucination risk when retrieved evidence constrains the answer: when retrieval coverage is poor, the model can answer from internal knowledge and assign high probability to unsupported claims. Varying retrieval depth changes the meaning of the score, and detection can weaken with only the top-ranked passage then recover after adding a second passage.",
+   "quote": "When evidence is present, unsupported factual claims become less likely; when retrieval coverage is poor, the model can answer from internal knowledge and assign high probability to unsupported claims.",
+   "source": "s:19",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 13.3,
+   "y": 89.9,
+   "z": 84.5
+  },
+  {
+   "id": "n:1796209295/note-10",
+   "type": "note",
+   "label": "RAG does not guarantee truthfulness or attribution by default; errors may arise during query formulation, document retrieval, evidence aggregation, and answer grounding. Evaluation dimensions include factuality, faithfulness, attribution quality, and retrieval relevance.",
+   "quote": "Yet RAG does not guarantee truthfulness or attribution by default. Errors may arise during query formulation, document retrieval, evidence aggregation, and answer grounding.",
+   "source": "s:20",
+   "cluster": "c:4",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -40.7,
+   "y": 140.5,
+   "z": -5.6
+  },
+  {
+   "id": "n:1796209476/note-1",
+   "type": "note",
+   "label": "RAG mitigates LLM hallucination, but models still struggle with negative rejection, information integration, and dealing with false information even with retrieval augmentation.",
+   "quote": "Evaluation reveals that while LLMs exhibit a certain degree of noise robustness, they still struggle significantly in terms of negative rejection, information integration, and dealing with false information.",
+   "source": "s:21",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 75.2,
+   "y": 32.9,
+   "z": 24.9
+  },
+  {
+   "id": "n:1796209476/note-2",
+   "type": "note",
+   "label": "Even with accurate and relevant retrieved content, RAG models can still hallucinate by generating outputs that conflict with the retrieved information.",
+   "quote": "However, even with accurate and relevant retrieved content, RAG models can still produce hallucinations by generating outputs that conflict with the retrieved information.",
+   "source": "s:22",
+   "cluster": "c:0",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": 108.6,
+   "y": 65.1,
+   "z": 60.0
+  },
+  {
+   "id": "n:1796209476/note-3",
+   "type": "note",
+   "label": "A RAG system reduced hallucination rate to 16.1% versus baselines ranging from 31.6% to 100%; ablation analysis identified cross-lingual NLI verification as the most impactful component for hallucination reduction relative to naive retrieval.",
+   "quote": "Evaluation was performed on a held-out test set of 48 pairs which shows that our system reduces hallucination rate to 16.1% against baselines ranging from 31.6% to 100%, while achieving a BERT Score of 0.7468... Ablation analysis identifies that cross-lingual NLI verification as the most impactful component, which is responsible for the largest reduction in hallucination relative to naive retrieval.",
+   "source": "s:23",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": 105.2,
+   "y": -44.7,
+   "z": -50.8
+  },
+  {
+   "id": "n:1796209476/note-4",
+   "type": "note",
+   "label": "In a controlled evaluation of 9 retriever–reranker configurations, LLM-based reranking consistently improved downstream generation quality, while cross-encoder rerankers offered lower latency and cost but with a measurable decline in answer quality.",
+   "quote": "Results show that LLM-based reranking consistently improves downstream generation quality, with the HyPE + GPT-4o-mini configuration achieving the highest overall performance with correctness and relevance scores of 0.8012 and 0.9267, respectively, and the only positive MRR gain. While cross-encoder rerankers offer lower latency and cost, they exhibit a measurable decline in answer quality.",
+   "source": "s:24",
+   "cluster": "c:2",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -175.9,
+   "y": -74.3,
+   "z": -34.9
+  },
+  {
+   "id": "n:1796209476/note-5",
+   "type": "note",
+   "label": "RAG component ablation shows chunking interacts with retrieval architecture, BM25 fusion changes direction by domain, and reranking is the only intervention beneficial across nearly all upstream configurations; components cannot be ranked independently.",
+   "quote": "Across five benchmarks, chunking interacts with retrieval architecture, BM25 fusion changes direction by domain, and reranking is the only intervention we test that remains beneficial across nearly all upstream configurations... These findings demonstrate that RAG components cannot be ranked independently and motivate interaction-aware evaluation instead of winner-take-all pipeline comparisons.",
+   "source": "s:25",
+   "cluster": "c:5",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "high",
+   "x": -80.7,
+   "y": 44.4,
+   "z": -19.7
+  },
+  {
+   "id": "n:1796209476/note-6",
+   "type": "note",
+   "label": "Domain-partitioned retrieval reduced false-positive chunk inclusion by 51% and raised human-rated synthesis quality, whereas upgrading the synthesis model alone yielded only marginal gains — indicating the bottleneck is retrieval architecture, not model capacity.",
+   "quote": "Evaluation on a 1,200-document production deployment (HR, legal, compliance) shows that domain partitioning alone reduces false-positive chunk inclusion by 51% and raises human-rated synthesis quality from 3.1 to 4.1 on a 5-point scale... By contrast, upgrading the synthesis model alone yields only marginal gains (3.1 to 3.4, p=0.031), confirming the bottleneck is retrieval architecture, not model capacity.",
+   "source": "s:13",
+   "cluster": "c:5",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": -95.2,
+   "y": 23.5,
+   "z": 10.2
+  },
+  {
+   "id": "n:1796209476/note-7",
+   "type": "note",
+   "label": "Evidence-Chain RAG achieved a 7.77% hallucination rate, reducing hallucination by 27.18 percentage points relative to BM25; citation filtering and multi-snippet evidence agreement were found more important than retrieval recall alone.",
+   "quote": "Evidence-Chain RAG achieves 92.23% document-level answer correctness, 97.09% Recall@3, 92.23% citation precision, and a 7.77% hallucination rate, reducing hallucination by 27.18 percentage points relative to BM25. The results show that citation filtering and multi-snippet evidence agreement are more important than retrieval recall alone when the objective is trustworthy DevOps assistance.",
+   "source": "s:26",
+   "cluster": "c:1",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": 83.9,
+   "y": 61.0,
+   "z": -60.3
+  },
+  {
+   "id": "n:1796209476/note-8",
+   "type": "note",
+   "label": "A financial RAG framework combining agentic AI and Multi-HyDE improved accuracy by 11.2% and reduced hallucinations by 15%.",
+   "quote": "Our pipeline is optimized for token efficiency and multi-step financial reasoning, and we demonstrate that their combination improves accuracy by 11.2% and reduces hallucinations by 15%.",
+   "source": "s:27",
+   "cluster": "c:2",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": 11.3,
+   "y": -142.2,
+   "z": -42.7
+  },
+  {
+   "id": "n:1796209476/note-9",
+   "type": "note",
+   "label": "Sentence-aware chunking outperformed other segmentation methods, and adding a reranker (bge-reranker-v2-m3) significantly boosted faithfulness in complex datasets.",
+   "quote": "Our experiments demonstrate that sentence-aware chunking outperforms all other segmentation methods, while BGE-M3 and Multilingual-E5-large emerge as the most effective embedding models. The inclusion of a reranker (bge-reranker-v2-m3) significantly boosts faithfulness in complex datasets, and Aya-8B surpasses StableLM in generation quality.",
+   "source": "s:28",
+   "cluster": "c:2",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": -177.5,
+   "y": -125.0,
+   "z": -9.6
+  },
+  {
+   "id": "n:1796209476/note-10",
+   "type": "note",
+   "label": "A semantic-parsing RAG framework achieved 90.01% faithfulness (5.26% improvement over traditional RAG), mitigating hallucinations caused by ambiguous entity names, textual redundancy, and irrelevant retrieved content.",
+   "quote": "Experiments conducted on real electric power policy corpora demonstrate that SPR-RAG achieves 90.01% faithfulness—representing a 5.26% improvement over traditional RAG—and 76.77% context relevance, with a 5.96% gain. These results show that SPR-RAG effectively mitigates hallucinations caused by ambiguous entity names, textual redundancy, and irrelevant retrieved content, thereby improving the verifiability and factual grounding of generated answers.",
+   "source": "s:29",
+   "cluster": "c:2",
+   "verdict": "not cited",
+   "stance": null,
+   "confidence": "medium",
+   "x": -58.0,
+   "y": -77.5,
+   "z": 5.4
+  },
+  {
+   "id": "n:1796213499/note-1",
+   "type": "note",
+   "label": "In open-domain QA benchmarks (Natural Questions, MS MARCO, CORD-19), augmenting an LLM with a retriever-generator RAG framework sharply reduces hallucination rate versus a no-retrieval baseline.",
+   "quote": "The RAG-augmented model significantly reduces the hallucination rate from 68% to 10% and increases the Knowledge F1 score from 17.7 to 26.0, outperforming a baseline LLM without retrieval.",
+   "source": "s:30",
+   "cluster": "c:0",
+   "verdict": "partial",
+   "stance": "supports",
+   "confidence": "medium",
+   "x": 11.6,
+   "y": -37.5,
+   "z": -47.4
+  },
+  {
+   "id": "n:1796213499/note-3",
+   "type": "note",
+   "label": "In the medical domain, a domain-specific retrieval-augmented method (Hyper-RAG) improves accuracy over direct LLM use and over other retrieval-augmented approaches, indicating reliable hallucination reduction in high-stakes diagnostic tasks.",
+   "quote": "Experiments on the NeurologyCrop dataset with six prominent LLMs demonstrated that Hyper-RAG improves accuracy by an average of 12.3% over direct LLM use and outperforms GraphRAG and LightRAG by 6.3% and 6.0%, respectively.",
+   "source": "s:31",
+   "cluster": "c:0",
+   "verdict": "supported",
+   "stance": "supports",
+   "confidence": "medium",
+   "x": 11.6,
+   "y": 13.5,
+   "z": -24.3
+  },
+  {
+   "id": "n:1796213499/note-6",
+   "type": "note",
+   "label": "In legal RAG, retrieval quality dominates performance variation: better retrievers yield much higher retrieval accuracy and RAG accuracy, and generator choice cannot offset weak retrieval.",
+   "quote": "Retrieval is the dominant source of performance variation: Kanon 2 Embedder reaches 86.0% retrieval accuracy and 91.5% average RAG accuracy, compared with 52.0% and 72.5% for Text Embedding 3 Large",
+   "source": "s:18",
+   "cluster": "c:3",
+   "verdict": "partial",
+   "stance": "mixed",
+   "confidence": "medium",
+   "x": -120.3,
+   "y": 113.7,
+   "z": -20.0
+  },
+  {
+   "id": "n:1796213499/note-8",
+   "type": "note",
+   "label": "A dual-metric benchmark framework using Abstention Rate (AR) and Hallucination Rate (HR) isolates RAG's effect on hallucination, showing advanced RAG lowers HR but also lowers abstention (responsiveness trade-off).",
+   "quote": "We propose a dual-metric framework consisting of Abstention Rate (AR) and Hallucination Rate (HR) to characterize the trade-off between reliability and responsiveness.",
+   "source": "s:15",
+   "cluster": "c:1",
+   "verdict": "partial",
+   "stance": "mixed",
+   "confidence": "medium",
+   "x": 133.4,
+   "y": -9.3,
+   "z": -30.0
+  },
+  {
+   "id": "n:1796213499/note-9",
+   "type": "note",
+   "label": "Hallucination benchmarks must disentangle hallucination from factuality to enable consistent, isolated measurement, since inconsistent definitions and categorizations hamper unified benchmarking.",
+   "quote": "A major challenge in benchmarking hallucinations is the lack of a unified framework due to inconsistent definitions and categorizations.",
+   "source": "s:32",
+   "cluster": "c:0",
+   "verdict": "supported",
+   "stance": "contradicts",
+   "confidence": "medium",
+   "x": 130.9,
+   "y": -1.2,
+   "z": 104.4
+  },
+  {
+   "id": "n:1796213499/note-10",
+   "type": "note",
+   "label": "RAG fails to prevent hallucinations when retrieval is imperfect: irrelevant, misleading, or malicious retrieved content is inevitable, common, and harmful, and conflicts with the model's internal knowledge act as a bottleneck.",
+   "quote": "Through comprehensive and controlled analyses under realistic conditions, we find that imperfect retrieval augmentation is inevitable, common, and harmful.",
+   "source": "s:33",
+   "cluster": "c:0",
+   "verdict": "partial",
+   "stance": "contradicts",
+   "confidence": "high",
+   "x": 16.6,
+   "y": 13.4,
+   "z": 113.8
+  }
+ ],
+ "links": [
+  {
+   "source": "s:1",
+   "target": "n:1796208820/note-1",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-1",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:2",
+   "target": "n:1796208820/note-2",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-2",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:3",
+   "target": "n:1796208820/note-3",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-3",
+   "target": "c:3",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:4",
+   "target": "n:1796208820/note-4",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-4",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:5",
+   "target": "n:1796208820/note-5",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-5",
+   "target": "c:2",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:6",
+   "target": "n:1796208820/note-6",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-6",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:7",
+   "target": "n:1796208820/note-7",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-7",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:8",
+   "target": "n:1796208820/note-8",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-8",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:9",
+   "target": "n:1796208820/note-9",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-9",
+   "target": "c:3",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:10",
+   "target": "n:1796208820/note-10",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-10",
+   "target": "c:2",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:11",
+   "target": "n:1796209295/note-1",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:12",
+   "target": "n:1796209295/note-2",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-2",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:13",
+   "target": "n:1796209295/note-3",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-3",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:14",
+   "target": "n:1796209295/note-4",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-4",
+   "target": "c:4",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:15",
+   "target": "n:1796209295/note-5",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:16",
+   "target": "n:1796209295/note-6",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-6",
+   "target": "c:3",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:17",
+   "target": "n:1796209295/note-7",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:18",
+   "target": "n:1796209295/note-8",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-8",
+   "target": "c:3",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:19",
+   "target": "n:1796209295/note-9",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-9",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:20",
+   "target": "n:1796209295/note-10",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209295/note-10",
+   "target": "c:4",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:21",
+   "target": "n:1796209476/note-1",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-1",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:22",
+   "target": "n:1796209476/note-2",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-2",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:23",
+   "target": "n:1796209476/note-3",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-3",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:24",
+   "target": "n:1796209476/note-4",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-4",
+   "target": "c:2",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:25",
+   "target": "n:1796209476/note-5",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-5",
+   "target": "c:5",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:13",
+   "target": "n:1796209476/note-6",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-6",
+   "target": "c:5",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:26",
+   "target": "n:1796209476/note-7",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-7",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:27",
+   "target": "n:1796209476/note-8",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-8",
+   "target": "c:2",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:28",
+   "target": "n:1796209476/note-9",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-9",
+   "target": "c:2",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:29",
+   "target": "n:1796209476/note-10",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796209476/note-10",
+   "target": "c:2",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:30",
+   "target": "n:1796213499/note-1",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796213499/note-1",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:31",
+   "target": "n:1796213499/note-3",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796213499/note-3",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:18",
+   "target": "n:1796213499/note-6",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796213499/note-6",
+   "target": "c:3",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:15",
+   "target": "n:1796213499/note-8",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796213499/note-8",
+   "target": "c:1",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:32",
+   "target": "n:1796213499/note-9",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796213499/note-9",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "s:33",
+   "target": "n:1796213499/note-10",
+   "type": "from_source",
+   "weight": 1
+  },
+  {
+   "source": "n:1796213499/note-10",
+   "target": "c:0",
+   "type": "in_concept",
+   "weight": 1
+  },
+  {
+   "source": "n:1796208820/note-1",
+   "target": "n:1796208820/note-5",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · shared: chatbots · different sources"
+  },
+  {
+   "source": "n:1796208820/note-1",
+   "target": "n:1796209295/note-1",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · shared: hallucinations · different sources"
+  },
+  {
+   "source": "n:1796208820/note-1",
+   "target": "n:1796209295/note-7",
+   "type": "similar",
+   "weight": 0.84,
+   "cross_source": true,
+   "reason": "similarity 0.84 · shared: hallucinations · different sources"
+  },
+  {
+   "source": "n:1796208820/note-1",
+   "target": "n:1796209476/note-3",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · shared: relative · different sources"
+  },
+  {
+   "source": "n:1796208820/note-2",
+   "target": "n:1796209295/note-7",
+   "type": "similar",
+   "weight": 0.87,
+   "cross_source": true,
+   "reason": "similarity 0.87 · shared: hallucinations, generation · different sources"
+  },
+  {
+   "source": "n:1796208820/note-2",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.85,
+   "cross_source": true,
+   "reason": "similarity 0.85 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-2",
+   "target": "n:1796213499/note-9",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-2",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-3",
+   "target": "n:1796209295/note-5",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-3",
+   "target": "n:1796209295/note-8",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · shared: accuracy · different sources"
+  },
+  {
+   "source": "n:1796208820/note-3",
+   "target": "n:1796209476/note-4",
+   "type": "similar",
+   "weight": 0.84,
+   "cross_source": true,
+   "reason": "similarity 0.84 · shared: generation · different sources"
+  },
+  {
+   "source": "n:1796208820/note-3",
+   "target": "n:1796209476/note-9",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-3",
+   "target": "n:1796213499/note-6",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · shared: accuracy · different sources"
+  },
+  {
+   "source": "n:1796208820/note-4",
+   "target": "n:1796208820/note-9",
+   "type": "similar",
+   "weight": 0.76,
+   "cross_source": true,
+   "reason": "similarity 0.76 · shared: generation, retrieved · different sources"
+  },
+  {
+   "source": "n:1796208820/note-4",
+   "target": "n:1796209476/note-1",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · shared: information · different sources"
+  },
+  {
+   "source": "n:1796208820/note-4",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.78,
+   "cross_source": true,
+   "reason": "similarity 0.78 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-5",
+   "target": "n:1796209295/note-7",
+   "type": "similar",
+   "weight": 0.78,
+   "cross_source": true,
+   "reason": "similarity 0.78 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-5",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-6",
+   "target": "n:1796208820/note-7",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-6",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · shared: hallucination rate, rate · different sources"
+  },
+  {
+   "source": "n:1796208820/note-6",
+   "target": "n:1796213499/note-8",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · shared: hallucination rate, rate · different sources"
+  },
+  {
+   "source": "n:1796208820/note-7",
+   "target": "n:1796209295/note-1",
+   "type": "similar",
+   "weight": 0.83,
+   "cross_source": true,
+   "reason": "similarity 0.83 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-7",
+   "target": "n:1796209295/note-4",
+   "type": "similar",
+   "weight": 0.73,
+   "cross_source": true,
+   "reason": "similarity 0.73 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-7",
+   "target": "n:1796209476/note-3",
+   "type": "similar",
+   "weight": 0.83,
+   "cross_source": true,
+   "reason": "similarity 0.83 · shared: relative · different sources"
+  },
+  {
+   "source": "n:1796208820/note-7",
+   "target": "n:1796213499/note-8",
+   "type": "similar",
+   "weight": 0.85,
+   "cross_source": true,
+   "reason": "similarity 0.85 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-8",
+   "target": "n:1796209295/note-1",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-8",
+   "target": "n:1796209476/note-3",
+   "type": "similar",
+   "weight": 0.81,
+   "cross_source": true,
+   "reason": "similarity 0.81 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-8",
+   "target": "n:1796213499/note-3",
+   "type": "similar",
+   "weight": 0.81,
+   "cross_source": true,
+   "reason": "similarity 0.81 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-9",
+   "target": "n:1796209295/note-8",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · shared: retrieval · different sources"
+  },
+  {
+   "source": "n:1796208820/note-9",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-9",
+   "target": "n:1796213499/note-6",
+   "type": "similar",
+   "weight": 0.81,
+   "cross_source": true,
+   "reason": "similarity 0.81 · shared: retrieval · different sources"
+  },
+  {
+   "source": "n:1796208820/note-10",
+   "target": "n:1796209295/note-5",
+   "type": "similar",
+   "weight": 0.84,
+   "cross_source": true,
+   "reason": "similarity 0.84 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-10",
+   "target": "n:1796209476/note-1",
+   "type": "similar",
+   "weight": 0.84,
+   "cross_source": true,
+   "reason": "similarity 0.84 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-10",
+   "target": "n:1796209476/note-5",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · shared: fusion · different sources"
+  },
+  {
+   "source": "n:1796208820/note-10",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.85,
+   "cross_source": true,
+   "reason": "similarity 0.85 · different sources"
+  },
+  {
+   "source": "n:1796208820/note-10",
+   "target": "n:1796213499/note-3",
+   "type": "similar",
+   "weight": 0.83,
+   "cross_source": true,
+   "reason": "similarity 0.83 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "n:1796209295/note-7",
+   "type": "similar",
+   "weight": 0.89,
+   "cross_source": true,
+   "reason": "similarity 0.89 · shared: evidence, hallucinations · different sources"
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "n:1796209295/note-9",
+   "type": "similar",
+   "weight": 0.83,
+   "cross_source": true,
+   "reason": "similarity 0.83 · shared: retrieval coverage, coverage, evidence · different sources"
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "n:1796209295/note-10",
+   "type": "similar",
+   "weight": 0.76,
+   "cross_source": true,
+   "reason": "similarity 0.76 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "n:1796209476/note-1",
+   "type": "similar",
+   "weight": 0.87,
+   "cross_source": true,
+   "reason": "similarity 0.87 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "n:1796209476/note-7",
+   "type": "similar",
+   "weight": 0.9,
+   "cross_source": true,
+   "reason": "similarity 0.90 · shared: evidence · different sources"
+  },
+  {
+   "source": "n:1796209295/note-1",
+   "target": "n:1796213499/note-3",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-2",
+   "target": "n:1796209295/note-3",
+   "type": "similar",
+   "weight": 0.85,
+   "cross_source": true,
+   "reason": "similarity 0.85 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-2",
+   "target": "n:1796209295/note-5",
+   "type": "similar",
+   "weight": 0.84,
+   "cross_source": true,
+   "reason": "similarity 0.84 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-2",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.89,
+   "cross_source": true,
+   "reason": "similarity 0.89 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-3",
+   "target": "n:1796209295/note-7",
+   "type": "similar",
+   "weight": 0.87,
+   "cross_source": true,
+   "reason": "similarity 0.87 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-3",
+   "target": "n:1796209476/note-5",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-3",
+   "target": "n:1796209476/note-10",
+   "type": "similar",
+   "weight": 0.83,
+   "cross_source": true,
+   "reason": "similarity 0.83 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-3",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.88,
+   "cross_source": true,
+   "reason": "similarity 0.88 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-4",
+   "target": "n:1796209295/note-5",
+   "type": "similar",
+   "weight": 0.73,
+   "cross_source": true,
+   "reason": "similarity 0.73 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-4",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.75,
+   "cross_source": true,
+   "reason": "similarity 0.75 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "n:1796209295/note-7",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "n:1796209476/note-6",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "n:1796209476/note-8",
+   "type": "similar",
+   "weight": 0.76,
+   "cross_source": true,
+   "reason": "similarity 0.76 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "n:1796209476/note-10",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.87,
+   "cross_source": true,
+   "reason": "similarity 0.87 · shared: rate · different sources"
+  },
+  {
+   "source": "n:1796209295/note-5",
+   "target": "n:1796213499/note-8",
+   "type": "similar",
+   "weight": 0.9,
+   "cross_source": false,
+   "reason": "similarity 0.90 · shared: ar, hr, rate · same source"
+  },
+  {
+   "source": "n:1796209295/note-6",
+   "target": "n:1796209295/note-8",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-6",
+   "target": "n:1796209295/note-9",
+   "type": "similar",
+   "weight": 0.78,
+   "cross_source": true,
+   "reason": "similarity 0.78 · shared: unsupported, model · different sources"
+  },
+  {
+   "source": "n:1796209295/note-6",
+   "target": "n:1796209476/note-6",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · shared: model · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796209295/note-9",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · shared: evidence · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796209476/note-2",
+   "type": "similar",
+   "weight": 0.83,
+   "cross_source": true,
+   "reason": "similarity 0.83 · shared: retrieved · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796209476/note-8",
+   "type": "similar",
+   "weight": 0.78,
+   "cross_source": true,
+   "reason": "similarity 0.78 · shared: accuracy, hallucinations · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796209476/note-10",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · shared: retrieved, hallucinations · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796213499/note-8",
+   "type": "similar",
+   "weight": 0.87,
+   "cross_source": true,
+   "reason": "similarity 0.87 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796213499/note-9",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-7",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.89,
+   "cross_source": true,
+   "reason": "similarity 0.89 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-8",
+   "target": "n:1796209295/note-10",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-8",
+   "target": "n:1796209476/note-6",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · shared: retrieval · different sources"
+  },
+  {
+   "source": "n:1796209295/note-8",
+   "target": "n:1796213499/note-6",
+   "type": "similar",
+   "weight": 0.96,
+   "cross_source": false,
+   "reason": "similarity 0.96 · shared: accuracy, retrieval, retrieval accuracy · same source"
+  },
+  {
+   "source": "n:1796209295/note-8",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-9",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · different sources"
+  },
+  {
+   "source": "n:1796209295/note-10",
+   "target": "n:1796213499/note-6",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-1",
+   "target": "n:1796209476/note-2",
+   "type": "similar",
+   "weight": 0.85,
+   "cross_source": true,
+   "reason": "similarity 0.85 · shared: information · different sources"
+  },
+  {
+   "source": "n:1796209476/note-1",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-1",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-2",
+   "target": "n:1796213499/note-10",
+   "type": "similar",
+   "weight": 0.82,
+   "cross_source": true,
+   "reason": "similarity 0.82 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-3",
+   "target": "n:1796209476/note-7",
+   "type": "similar",
+   "weight": 0.86,
+   "cross_source": true,
+   "reason": "similarity 0.86 · shared: hallucination · different sources"
+  },
+  {
+   "source": "n:1796209476/note-3",
+   "target": "n:1796213499/note-8",
+   "type": "similar",
+   "weight": 0.89,
+   "cross_source": true,
+   "reason": "similarity 0.89 · shared: hallucination, hallucination rate, rate · different sources"
+  },
+  {
+   "source": "n:1796209476/note-4",
+   "target": "n:1796209476/note-9",
+   "type": "similar",
+   "weight": 0.8,
+   "cross_source": true,
+   "reason": "similarity 0.80 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-4",
+   "target": "n:1796213499/note-1",
+   "type": "similar",
+   "weight": 0.81,
+   "cross_source": true,
+   "reason": "similarity 0.81 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-5",
+   "target": "n:1796209476/note-6",
+   "type": "similar",
+   "weight": 0.81,
+   "cross_source": true,
+   "reason": "similarity 0.81 · different sources"
+  },
+  {
+   "source": "n:1796209476/note-7",
+   "target": "n:1796213499/note-8",
+   "type": "similar",
+   "weight": 0.85,
+   "cross_source": true,
+   "reason": "similarity 0.85 · shared: hallucination · different sources"
+  },
+  {
+   "source": "n:1796209476/note-8",
+   "target": "n:1796209476/note-10",
+   "type": "similar",
+   "weight": 0.77,
+   "cross_source": true,
+   "reason": "similarity 0.77 · shared: hallucinations · different sources"
+  },
+  {
+   "source": "n:1796209476/note-9",
+   "target": "n:1796209476/note-10",
+   "type": "similar",
+   "weight": 0.79,
+   "cross_source": true,
+   "reason": "similarity 0.79 · shared: faithfulness · different sources"
+  },
+  {
+   "source": "n:1796213499/note-1",
+   "target": "n:1796213499/note-3",
+   "type": "similar",
+   "weight": 0.88,
+   "cross_source": true,
+   "reason": "similarity 0.88 · shared: llm · different sources"
+  },
+  {
+   "source": "n:1796213499/note-8",
+   "target": "n:1796213499/note-9",
+   "type": "similar",
+   "weight": 0.81,
+   "cross_source": true,
+   "reason": "similarity 0.81 · different sources"
+  },
+  {
+   "source": "c:0",
+   "target": "c:1",
+   "type": "related",
+   "weight": 0.94,
+   "reason": "centroid similarity 0.94"
+  },
+  {
+   "source": "c:0",
+   "target": "c:2",
+   "type": "related",
+   "weight": 0.89,
+   "reason": "centroid similarity 0.89"
+  },
+  {
+   "source": "c:0",
+   "target": "c:3",
+   "type": "related",
+   "weight": 0.9,
+   "reason": "centroid similarity 0.90"
+  },
+  {
+   "source": "c:0",
+   "target": "c:4",
+   "type": "related",
+   "weight": 0.84,
+   "reason": "centroid similarity 0.84"
+  },
+  {
+   "source": "c:0",
+   "target": "c:5",
+   "type": "related",
+   "weight": 0.87,
+   "reason": "centroid similarity 0.87 · 1 shared source"
+  },
+  {
+   "source": "c:1",
+   "target": "c:2",
+   "type": "related",
+   "weight": 0.86,
+   "reason": "centroid similarity 0.86"
+  },
+  {
+   "source": "c:1",
+   "target": "c:3",
+   "type": "related",
+   "weight": 0.85,
+   "reason": "centroid similarity 0.85"
+  },
+  {
+   "source": "c:1",
+   "target": "c:4",
+   "type": "related",
+   "weight": 0.82,
+   "reason": "centroid similarity 0.82"
+  },
+  {
+   "source": "c:1",
+   "target": "c:5",
+   "type": "related",
+   "weight": 0.83,
+   "reason": "centroid similarity 0.83"
+  },
+  {
+   "source": "c:2",
+   "target": "c:3",
+   "type": "related",
+   "weight": 0.88,
+   "reason": "centroid similarity 0.88"
+  },
+  {
+   "source": "c:2",
+   "target": "c:4",
+   "type": "related",
+   "weight": 0.79,
+   "reason": "centroid similarity 0.79"
+  },
+  {
+   "source": "c:2",
+   "target": "c:5",
+   "type": "related",
+   "weight": 0.85,
+   "reason": "centroid similarity 0.85"
+  },
+  {
+   "source": "c:3",
+   "target": "c:4",
+   "type": "related",
+   "weight": 0.85,
+   "reason": "centroid similarity 0.85"
+  },
+  {
+   "source": "c:3",
+   "target": "c:5",
+   "type": "related",
+   "weight": 0.88,
+   "reason": "centroid similarity 0.88"
+  },
+  {
+   "source": "c:4",
+   "target": "c:5",
+   "type": "related",
+   "weight": 0.81,
+   "reason": "centroid similarity 0.81"
+  }
+ ]
+}

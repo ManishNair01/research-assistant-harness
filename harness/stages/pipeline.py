@@ -158,4 +158,20 @@ def skim(run, mode):
     run.checkpoint("skim", feed_cards=len(feed["cards"]))
 
 
-STAGES = [scope, plan, gather, synthesize, verify, panel, recommend, skim]
+def map_stage(run, mode):
+    """Constellation atlas: embed notes, link similar ones, cluster into concepts, PCA to 3D.
+    Writes runs/<id>/graph.json. Never fails the run: on error the graph is just missing."""
+    try:
+        from harness.atlas import write_atlas
+        path, g = write_atlas(run.dir)
+        print(f"  [map] {g['status']}: {g['stats']} -> {path}")
+        run.checkpoint("map", atlas={"status": g["status"], "stats": g["stats"],
+                                     "method": g.get("method", g.get("message", ""))})
+    except Exception as e:
+        print(f"  [map] failed: {type(e).__name__}: {e}")
+        run.checkpoint("map", atlas={"status": "failed", "error": f"{type(e).__name__}: {e}"})
+
+
+map_stage.__name__ = "map"  # main.py keys checkpoints by __name__; avoid shadowing builtin map
+
+STAGES = [scope, plan, gather, synthesize, verify, map_stage, panel, recommend, skim]

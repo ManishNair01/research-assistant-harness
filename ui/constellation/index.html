@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Constellation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" />
+<link rel="stylesheet" href="./constellation.css" />
+<style>html, body, #app { margin: 0; height: 100%; overflow: hidden; background: #05060A; }</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+  // Plain-HTML host. ?graph=<url> loads a run's graph.json (e.g. /runs/<id>/graph.json); else the sample.
+  import { mountConstellation } from './constellation.js';
+  const params = new URLSearchParams(location.search);
+  const url = params.get('graph') || './sample_graph.json';
+  let data, badge = null;
+  try { data = await (await fetch(url)).json(); }
+  catch (e) { data = await (await fetch('./sample_graph.json')).json(); badge = `Could not load ${url}; showing sample run.`; }
+  mountConstellation(document.getElementById('app'), data, { badge, force2D: params.has('2d'), bloom: !params.has('nobloom'), bloomStrength: params.has('bs') ? +params.get('bs') : undefined });
+</script>
+</body>
+</html>

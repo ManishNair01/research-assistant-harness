@@ -17,7 +17,7 @@ def show(doc, height):
     st.iframe(doc, height=height)
 
 
-ORDER = ["scope", "plan", "gather", "synthesize", "verify", "panel", "recommend"]
+ORDER = ["scope", "plan", "gather", "synthesize", "verify", "map", "panel", "recommend"]
 
 st.set_page_config(page_title="Research harness", page_icon="🔬", layout="wide")
 st.markdown(f"<style>{theme.PAGE_CSS}</style>", unsafe_allow_html=True)

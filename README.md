@@ -28,8 +28,21 @@ Search tries a local disk cache, then Semantic Scholar, then OpenAlex. `S2_API_K
 ### Long outputs
 If the model hits its token limit mid-answer, `ask()` asks it to continue (up to 3 times). If it is still cut off the report is marked `[TRUNCATED]` instead of silently ending early.
 
+### Constellation (3D knowledge map)
+`py -m streamlit run app.py`, then open **/constellation**. Every point is a verified note (verbatim quote) from the run. The `map` stage (`harness/atlas.py`, runs after verify) does the following and writes `runs/<id>/graph.json`:
+- embeds each note's claim + quote with `BAAI/bge-small-en-v1.5` (fastembed, CPU; TF-IDF+SVD fallback, or force it with `ATLAS_EMBED=tfidf`);
+- links each note to its 3 nearest neighbours with cosine similarity ≥ 0.55, marking links between different sources as `cross_source`;
+- clusters the notes into concepts (agglomerative clustering, KMeans fallback) and names them with c-TF-IDF keywords plus one batched LLM call (keyword names if that call fails);
+- projects the vectors to 3D with PCA, so points that sit close together say similar things.
+
+Every link stores its similarity and shared terms. Notes the verifier marked unsupported are excluded. With fewer than 4 notes, no map is drawn. `random_state=0` everywhere, so the map is deterministic. Rebuild by hand with `py -m harness.atlas runs/<id> [--no-llm]`.
+
+**Bias:** only note content is embedded, never author names, affiliations or countries. `tests/test_atlas.py` checks that swapping author names leaves clusters and positions unchanged.
+
+With no saved runs, the page shows `ui/constellation/sample_graph.json`, built the same way from real saved runs. The front end is the framework-agnostic `ui/constellation/constellation.js` (`mountConstellation(el, graph, opts)`, 3d-force-graph + bloom from CDN, 2D fallback without WebGL). Tests: `py -m tests.test_atlas`, `py -m tests.test_graph` (keyword fallback graph).
+
 ## Built with
-Python, OpenRouter (OpenAI-compatible SDK), Semantic Scholar Graph API, OpenAlex API, httpx, PyYAML.
+Python, OpenRouter (OpenAI-compatible SDK), Semantic Scholar Graph API, OpenAlex API, httpx, PyYAML, Streamlit, 3d-force-graph / three.js.
 
 ## Bias check
 Personas are defined only by professional lens (`modes/*.yaml`); no demographic attribute is ever part of a panel or recommend prompt, and the winning direction is picked by score in code, not by the model.

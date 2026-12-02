@@ -37,6 +37,7 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 
 ## Status
 Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, plan, gather, synthesize, verify (`harness/verifier.py`, per-sentence verdicts, `py -m tests.test_verifier`), human approval gates on scope + plan (`harness/approval.py`), quote check in `save_note` (`harness/grounding.py`; rejections -> `runs/<id>/rejected.jsonl` + `state.json` `quotes_rejected`), abstain (<3 notes -> hard stop, "Insufficient evidence found" report) + `## Run notes` + `## Sources` in `report.md` (`harness/report.py`), evidence meter (`harness/meter.py`, runs in verify; `state.json` `meter`; contradicting notes under Gaps).
+Constellation view: stage `map` (after verify) = `harness/atlas.py` (embeddings -> kNN links -> clusters -> PCA 3D, writes `runs/<id>/graph.json`; `py -m tests.test_atlas`). `pages/constellation.py` (Streamlit route /constellation) renders `ui/constellation/constellation.js`; prefers the run's graph.json, else builds the atlas live without LLM, else keyword graph `harness/graph.py`. Bloom note: with the composer the clear colour is sRGB-encoded twice, so the bg is pre-linearised (`#010102`).
 Stubs (TODO in code): panel, recommend.
 **Shipping plan: `docs/PLAN.md`** (6 features, timeline, split, demo script). Feature freeze 18:15.
 Next (in order): panel -> decision (3 directions, persona scores 1-5) -> bias test (`evals/bias_test.py`) -> Streamlit live link. Stretch: products mode (Tavily).

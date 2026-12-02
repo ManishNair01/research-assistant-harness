@@ -17,12 +17,12 @@ Tools (Semantic Scholar search, note saving), memory (notes + checkpoints on dis
 ## Run it
 ```
 py -m pip install -r requirements.txt
-copy .env.example .env      # add ANTHROPIC_API_KEY (optional S2_API_KEY)
+copy .env.example .env      # add OPENROUTER_API_KEY (optional S2_API_KEY)
 py main.py "your research question" papers
 ```
 
 ## Built with
-Python, Anthropic SDK (Claude), Semantic Scholar Graph API, httpx, PyYAML.
+Python, OpenRouter (OpenAI-compatible SDK), Semantic Scholar Graph API, httpx, PyYAML.
 
 ## Bias check
 TODO: documented before submission.

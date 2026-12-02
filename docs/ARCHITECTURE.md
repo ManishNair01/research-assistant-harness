@@ -1,6 +1,6 @@
 # Architecture
 
-**Agent = model + harness.** The model is Claude; this repo is the harness: tools, memory, loop, guardrails.
+**Agent = model + harness.** The model is an LLM via OpenRouter; this repo is the harness: tools, memory, loop, guardrails.
 
 ## Pipeline
 ```

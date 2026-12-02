@@ -26,8 +26,8 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 - `main.py`: CLI entry.
 
 ## Conventions
-- Python 3.11, run with `py` on this Windows machine. Deps in `requirements.txt` (anthropic, httpx, pyyaml, python-dotenv).
-- Model comes from `HARNESS_MODEL` (default `claude-sonnet-5-5`).
+- Python 3.11, run with `py` on this Windows machine. Deps in `requirements.txt` (openai, httpx, pyyaml, python-dotenv).
+- LLM via OpenRouter (OpenAI-compatible `openai` SDK). Model from `HARNESS_MODEL` (OpenRouter id, must support tool calling). Key: `OPENROUTER_API_KEY`.
 - Notes are the only source of truth for the report: `{id, claim, quote, source_url, source_title, confidence}`. Synthesis cites `[note-id]`.
 - New behaviour per mode goes in YAML, not in new code paths.
 - Tool errors are returned to the model as text, never crash the run.
@@ -37,7 +37,7 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, gather, synthesize.
 Stubs (TODO in code): plan, panel, verify, recommend.
 Next (in order): quote-substring check in `save_note` -> separate verifier pass -> panel critiques -> recommendation -> full-text `fetch_paper` -> bias test -> Streamlit live link -> products mode.
-Not yet verified end to end (no `ANTHROPIC_API_KEY` was available when scaffolded).
+Not yet verified end to end (no `OPENROUTER_API_KEY` was available when scaffolded).
 
 ## Environment notes
 - arXiv API was unreachable from this machine (403 / TLS resets), so Semantic Scholar is used. Unauthenticated S2 gets 429s; set optional `S2_API_KEY`.

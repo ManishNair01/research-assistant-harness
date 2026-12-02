@@ -1,55 +1,58 @@
-"""Thin Claude wrapper + the generic tool-use loop."""
+"""Thin OpenRouter wrapper (OpenAI-compatible API) + the generic tool-use loop."""
 import os, json
-import anthropic
+from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
-MODEL = os.getenv("HARNESS_MODEL", "claude-sonnet-5-5")
+MODEL = os.getenv("HARNESS_MODEL", "anthropic/claude-sonnet-4.5")
 _client = None
 
 
 def client():
     global _client
     if _client is None:
-        _client = anthropic.Anthropic()
+        _client = OpenAI(base_url="https://openrouter.ai/api/v1",
+                         api_key=os.environ["OPENROUTER_API_KEY"])
     return _client
 
 
-def text_of(resp) -> str:
-    return "".join(b.text for b in resp.content if b.type == "text")
+def _to_openai_tools(tools):
+    """tools.py keeps schemas as {name, description, input_schema}; convert here."""
+    return [{"type": "function", "function": {
+        "name": t["name"], "description": t["description"],
+        "parameters": t["input_schema"]}} for t in tools]
 
 
 def ask(system: str, user: str, max_tokens: int = 4000) -> str:
     """Single-shot call, no tools."""
-    r = client().messages.create(
-        model=MODEL, max_tokens=max_tokens, system=system,
-        messages=[{"role": "user", "content": user}])
-    return text_of(r)
+    r = client().chat.completions.create(
+        model=MODEL, max_tokens=max_tokens,
+        messages=[{"role": "system", "content": system},
+                  {"role": "user", "content": user}])
+    return r.choices[0].message.content or ""
 
 
 def run_agent(system, user, tools, handlers, max_steps=12, max_tokens=4000):
     """THE LOOP: call model -> run requested tools -> feed results back,
     until the model stops asking for tools or max_steps is hit.
-    tools: list of Anthropic tool schemas. handlers: {name: fn(**input)->str}.
+    tools: list of tool schemas. handlers: {name: fn(**input)->str}.
     """
-    messages = [{"role": "user", "content": user}]
+    messages = [{"role": "system", "content": system},
+                {"role": "user", "content": user}]
+    oa_tools = _to_openai_tools(tools)
     for step in range(max_steps):
-        r = client().messages.create(
-            model=MODEL, max_tokens=max_tokens, system=system,
-            tools=tools, messages=messages)
-        messages.append({"role": "assistant", "content": r.content})
-        if r.stop_reason != "tool_use":
-            return text_of(r)
-        results = []
-        for b in r.content:
-            if b.type != "tool_use":
-                continue
+        r = client().chat.completions.create(
+            model=MODEL, max_tokens=max_tokens, tools=oa_tools, messages=messages)
+        msg = r.choices[0].message
+        messages.append(msg.model_dump(exclude_none=True))
+        if not msg.tool_calls:
+            return msg.content or ""
+        for tc in msg.tool_calls:
             try:
-                out = handlers[b.name](**b.input)
+                args = json.loads(tc.function.arguments or "{}")
+                out = handlers[tc.function.name](**args)
             except Exception as e:  # tool errors go back to the model, not crash
                 out = f"ERROR: {e}"
-            print(f"  [tool] {b.name}({json.dumps(b.input)[:80]})")
-            results.append({"type": "tool_result", "tool_use_id": b.id,
-                            "content": str(out)})
-        messages.append({"role": "user", "content": results})
+            print(f"  [tool] {tc.function.name}({tc.function.arguments[:80]})")
+            messages.append({"role": "tool", "tool_call_id": tc.id, "content": str(out)})
     return "(max_steps reached)"  # TODO: guardrail - surface this in the report

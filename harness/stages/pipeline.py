@@ -102,10 +102,15 @@ def synthesize(run, mode):
         "causes, comparisons), even if the summary mentions them. Keep the quote's hedging.\n"
         "2. One finding per sentence, citation at the end, e.g. '... from 68% to 10% [note-1].' "
         "Do not merge findings from different notes into one sentence.\n"
-        "3. Summary and Themes: findings only, every sentence cited. No advice or 'should'.\n"
+        "3. Summary and Themes: findings only, every sentence cited. No advice or 'should'. "
+        "Summary is 3-4 sentences covering only the most important findings; Themes covers all "
+        "findings in detail. Never copy a sentence between Summary and Themes: if a finding "
+        "appears in both, word it differently (still within its quote).\n"
         "4. Gaps and Recommended research direction: your own reasoning about what the notes do "
-        "NOT show and what to study next. Write these WITHOUT [note-id] citations, except when "
-        "restating a finding, which must then follow rule 1.\n"
+        "NOT show and what to study next. Write these WITHOUT [note-id] citations. Statements "
+        "about what is missing ('the notes do not report X') are never cited. If you must "
+        "restate a finding there, give it its own sentence that follows rule 1; never put a "
+        "finding and a missing-evidence statement in the same sentence.\n"
         "If notes don't cover something, say so in Gaps.")
     draft = ask(system, f"Template:\n{mode['report_template']}\n\nQuestion: {run.question}\n\nNotes:\n{ctx}",
                 max_tokens=6000)

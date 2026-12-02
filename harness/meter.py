@@ -43,7 +43,7 @@ def _overall(counts):
     return "mixed"
 
 
-def evidence_meter(question, notes, max_tokens=4000):
+def evidence_meter(question, notes, max_tokens=8000):
     ids = [n["id"] for n in notes]
     empty = {s: 0 for s in STANCES}
     if not notes:
@@ -52,10 +52,11 @@ def evidence_meter(question, notes, max_tokens=4000):
     user = (f"Research question: {question}\n\nNotes:\n" + "\n".join(
         f"[{n['id']}] claim: {n['claim']}\n    quote: \"{n['quote']}\"" for n in notes))
     last = None
+    # Budget covers DeepSeek reasoning tokens too; low effort keeps them steady (see recommend.py).
     for budget in (max_tokens, max_tokens * 2):  # one retry on bad JSON / cutoff
         try:
             d = json.loads(ask(SYSTEM, user, max_tokens=budget, temperature=0.2,
-                               response_format=SCHEMA))
+                               response_format=SCHEMA, reasoning={"effort": "low"}))
             stances = {}
             for l in d.get("labels", []):
                 if l.get("note_id") in ids and l.get("stance") in STANCES \

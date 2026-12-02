@@ -58,7 +58,7 @@ def _s2_search(query, n):
     key = (os.getenv("S2_API_KEY") or "").strip()
     headers = {"x-api-key": key} if key else {}
     # Unauthenticated S2 is shared-pool and 429s constantly: one try, no sleeping.
-    attempts = 3 if key else 1
+    attempts = 6 if key else 1  # keyed S2 still 429s intermittently; back off and retry
     for attempt in range(attempts):
         _s2_throttle()  # applies to retries too
         try:
@@ -70,7 +70,7 @@ def _s2_search(query, n):
             time.sleep(2 * (attempt + 1))
             continue
         if r.status_code == 429:
-            time.sleep(2 * (attempt + 1))
+            time.sleep(min(2 * (attempt + 1), 8))
             continue
         r.raise_for_status()
         return [{"title": p["title"], "url": p["url"], "year": p.get("year"),
@@ -78,7 +78,7 @@ def _s2_search(query, n):
                  "authors": [a["name"] for a in p.get("authors", [])[:5]],
                  "abstract": p.get("abstract"), "source": "semantic_scholar"}
                 for p in r.json().get("data", [])]
-    _s2_disabled_until = time.time() + 600  # circuit breaker: go straight to OpenAlex for 10 min
+    _s2_disabled_until = time.time() + 60  # circuit breaker: short, since OpenAlex may also be out
     raise RuntimeError("Semantic Scholar unavailable (rate limited or connection reset)")
 
 

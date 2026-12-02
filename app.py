@@ -35,8 +35,8 @@ def load(run_dir):
 
 
 runs = list_runs()
-st.title("Research harness")
-st.caption("scope -> plan -> gather -> synthesize -> verify -> panel -> recommend")
+st.markdown('<div class="q-meta">Research harness · cited answers, verified before you read them</div>',
+            unsafe_allow_html=True)
 if not runs:
     st.info("No runs yet. Run `py main.py \"<question>\" papers` first, then reload.")
     st.stop()
@@ -49,8 +49,24 @@ final = state.get("final") or state.get("draft") or ""
 stats = state.get("trust") if isinstance(state.get("trust"), dict) else None
 rec = state.get("recommendation") if isinstance(state.get("recommendation"), dict) else None
 
-st.subheader(state["question"])
-st.caption(f"mode: {state['mode']} · {len(notes)} saved notes · stages done: {len(state['done'])}/{len(ORDER)}")
+run_key = choice.name
+n_done = len(set(state["done"]) & set(ORDER))
+st.markdown(widgets.headline(state["question"],
+                             f'Mode <span class="num">{esc(state["mode"])}</span>, '
+                             f'<span class="num">{n_done}/{len(ORDER)}</span> stages complete'),
+            unsafe_allow_html=True)
+rejected = state.get("quotes_rejected", 0)
+rejected = len(rejected) if isinstance(rejected, list) else int(rejected or 0)
+meter = state.get("meter") if isinstance(state.get("meter"), dict) else {}
+contra = (meter.get("counts") or {}).get("contradicts")
+counter_items = [("Notes found", len(notes), ""),
+                 ("Quotes rejected", rejected, "warn" if rejected else "quiet")]
+if contra is not None:
+    counter_items.append(("Contradicting notes", int(contra), "warn" if contra else "quiet"))
+counter_items.append(("Trust score, % verified",
+                      round(100 * stats.get("supported", 0) / max(stats.get("total", 0), 1)) if stats else "n/a",
+                      "" if stats else "quiet"))
+st.markdown(widgets.counters(counter_items), unsafe_allow_html=True)
 
 tabs = st.tabs(["Run", "Evidence", "Report", "Panel", "Decision"])
 
@@ -62,10 +78,10 @@ with tabs[0]:
                   "scope": f"{len(state.get('subquestions', []))} sub-questions"}
         if stats:
             detail["verify"] = stats["trust"]
-        show(widgets.timeline(ORDER, set(state["done"]), detail=detail), height=470)
+        show(widgets.timeline(ORDER, set(state["done"]), detail=detail, key=run_key), height=470)
     with c2:
         if stats:
-            show(widgets.trust_meter(stats), height=150)
+            show(widgets.trust_meter(stats, key=run_key + ":run"), height=150)
         else:
             st.caption("No verification stats in this run (it predates the verify stage output).")
         for a in state.get("approvals", []):
@@ -79,16 +95,20 @@ with tabs[1]:
         st.caption("Each paper is a large node; its notes hang off it. Ringed notes are cited in the report. "
                    "Drag nodes, hover for the claim.")
         show(widgets.evidence_graph(notes, cited), height=400)
+        stances = meter.get("stances") or {}
         for n in notes:
+            stance = (stances.get(n["id"]) or {}).get("stance", "")
+            tag = f'<span class="tag">{esc(stance)}</span>' if stance else ""
             st.markdown(
-                f'<div class="note-card"><span class="cite-chip">{n["id"].split("-")[1]}</span> '
-                f'<b>{esc(n["claim"])}</b><br><q>{esc(n["quote"])}</q><br>'
-                f'<a href="{esc(n["source_url"])}">{esc(n["source_title"])}</a> · {esc(n["confidence"])} confidence</div>',
+                f'<div class="note-card spot {esc(stance)}"><span class="cite-chip">{n["id"].split("-")[1]}</span> '
+                f'<b>{esc(n["claim"])}</b>{tag}<q>{esc(n["quote"])}</q>'
+                f'<div class="src"><a href="{esc(n["source_url"])}">{esc(n["source_title"])}</a> · '
+                f'{esc(n["confidence"])} confidence</div></div>',
                 unsafe_allow_html=True)
 
 with tabs[2]:
     if stats:
-        show(widgets.trust_meter(stats), height=150)
+        show(widgets.trust_meter(stats, key=run_key + ":report"), height=150)
     st.markdown(widgets.cite_chips(final, ids), unsafe_allow_html=True)
     if state.get("sources"):  # built in verify by harness/report.py (older runs: inside final)
         st.markdown(state["sources"])
@@ -99,7 +119,7 @@ with tabs[3]:
     if state.get("critiques") and state.get("directions"):
         win = rec["direction"]["id"] if rec and "direction" in rec else None
         show(widgets.score_heatmap(state["directions"], state["critiques"],
-                                              state["totals"], win), height=80 + 62 * len(state["directions"]))
+                                              state["totals"], win), height=130 + 72 * len(state["directions"]))
         for c in state["critiques"]:
             with st.expander(c["persona"]):
                 for r in c["reviews"]:
@@ -112,15 +132,17 @@ with tabs[3]:
 
 with tabs[4]:
     if rec and rec.get("status") in ("ok", "partial"):
-        st.markdown(f"### {rec['direction']['title']}")
-        st.caption(f"panel score {rec['total']}/{rec.get('max_total', '?')}")
-        st.write(rec["direction"]["rationale"])
+        parts = [f'<div class="score">Panel score {esc(str(rec["total"]))}/{esc(str(rec.get("max_total", "?")))}</div>',
+                 f'<h3>{esc(rec["direction"]["title"])}</h3>',
+                 f'<p>{widgets.cite_chips(rec["direction"].get("rationale", ""), ids)}</p>']
         for title, key in (("Why", "reasons"), ("Objections addressed", "objections_overcome"),
                            ("What to do next", "next_steps"), ("Caveats", "caveats")):
             if rec.get(key):
-                st.markdown(f"**{title}**")
-                st.markdown("\n".join(f"- {widgets.cite_chips(x, ids)}" for x in rec[key]),
-                            unsafe_allow_html=True)
+                items = "".join(f"<li>{widgets.cite_chips(x, ids)}</li>" for x in rec[key])
+                cls = ' class="caveat"' if key == "caveats" else ""
+                parts.append(f"<h4>{title}</h4><ul{cls}>{items}</ul>")
+        st.markdown(f'<div class="star spot"><div class="in">{"".join(parts)}</div></div>',
+                    unsafe_allow_html=True)
         if rec.get("message"):
             st.warning(rec["message"])
     else:

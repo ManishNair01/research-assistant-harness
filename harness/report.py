@@ -1,9 +1,12 @@
 """Final report assembly: abstain report, run notes, and the sources list."""
 import re
 from harness.grounding import load_fetched, _same_source
+from harness.meter import meter_line
 
 MIN_NOTES = 3  # below this the run abstains instead of writing a report
 CITE = re.compile(r"\[(note-\d+)\]")
+HEADING = re.compile(r"^\s*(#+)\s")
+GAPS = re.compile(r"^\s*(#+)\s*\**gaps\b", re.I)
 
 
 def should_abstain(run, mode):
@@ -81,11 +84,43 @@ def abstain_report(run):
     return "\n\n".join(p for p in parts if p)
 
 
+def _contradicting_block(run, meter):
+    by_id = {n["id"]: n for n in run.notes()}
+    ids = [i for i, s in meter.get("stances", {}).items()
+           if s["stance"] == "contradicts" and i in by_id]
+    if not ids:
+        return ""
+    return "**Contradicting evidence:**\n" + "\n".join(
+        f"- [{i}] {by_id[i]['claim']} (\"{by_id[i]['quote']}\")" for i in ids)
+
+
+def _with_meter(final, run):
+    """Meter line under the report title; contradicting notes at the end of Gaps."""
+    meter = run.data.get("meter")
+    if not meter:
+        return final
+    lines = final.splitlines()
+    at = 1 if lines and lines[0].lstrip().startswith("#") else 0
+    lines[at:at] = ["", meter_line(meter), ""]
+    block = _contradicting_block(run, meter)
+    if block:
+        gaps = next((i for i, l in enumerate(lines) if GAPS.match(l)), None)
+        if gaps is None:
+            lines += ["", "## Gaps", block]
+        else:
+            level = len(GAPS.match(lines[gaps]).group(1))
+            end = next((j for j in range(gaps + 1, len(lines))
+                        if (m := HEADING.match(lines[j])) and len(m.group(1)) <= level),
+                       len(lines))
+            lines[end:end] = ["", block, ""]
+    return "\n".join(lines)
+
+
 def build_report(run):
     """The report.md text for a finished (or abstained) run."""
     if run.data.get("abstain"):
         return abstain_report(run)
-    final = run.data.get("final", "")
+    final = _with_meter(run.data.get("final", ""), run)
     parts = [final]
     if "recommendation" in run.data:
         parts.append("## Recommendation\n" + _format_rec(run.data["recommendation"]))

@@ -3,6 +3,7 @@ import json, re
 from harness.llm import ask, run_agent
 from harness.tools import build_gather_tools
 from harness.approval import request_approval
+from harness.meter import evidence_meter
 from harness.verifier import verify_draft
 from harness.report import should_abstain
 
@@ -106,7 +107,10 @@ def verify(run, mode):
     final, results, stats = verify_draft(run.data["draft"], run.notes())
     flagged = [r for r in results if r["verdict"] != "supported"]
     print(f"  [verify] {stats['trust']}; removed {stats['unsupported']}")
-    run.checkpoint("verify", final=final, verdicts=results, flagged=flagged, trust=stats)
+    meter = evidence_meter(run.question, run.notes())
+    print(f"  [meter] {meter['counts']} -> {meter['overall']}")
+    run.checkpoint("verify", final=final, verdicts=results, flagged=flagged, trust=stats,
+                   meter=meter)
 
 
 def recommend(run, mode):

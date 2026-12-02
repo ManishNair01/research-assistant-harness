@@ -10,7 +10,7 @@ question + mode
   -> gather       tool loop: search_papers -> save_note        (notes on disk; quote must be in fetched text)
                   <3 notes = hard stop "Insufficient evidence found"
   -> synthesize   report from NOTES ONLY, cites [note-id], sources list appended
-  -> verify       per cited sentence: supported/partial/unsupported (JSON); trust score; evidence meter  (TODO)
+  -> verify       per cited sentence: supported/partial/unsupported (JSON); trust score; evidence meter
   -> panel        propose 3 directions; each persona critiques + scores 1-5 (JSON)                   (TODO)
   -> recommend    highest total wins; "What to do next" card citing note ids                         (TODO)
 ```
@@ -33,7 +33,8 @@ A checkpoint (`runs/<id>/state.json`) is written after every stage; `python main
 3. Synthesis sees only notes and must cite `[note-id]`.
 4. TODO: a separate verifier call (temperature 0.2, JSON schema) judges each (sentence, quote) pair; unsupported sentences are removed, partial ones flagged. Trust score = supported / total.
 5. Fewer than 3 notes (`min_notes` in the mode YAML overrides) means abstain: `state.json` gets `abstain`, the pipeline stops after gather and `report.md` says "Insufficient evidence found" with what was searched and found. Hitting `max_steps` and rejected quotes are listed under `## Run notes`.
-6. `report.md` ends with `## Sources`: each cited paper once, with its note ids, year and URL (`harness/report.py`).
+6. Evidence meter (`harness/meter.py`, in verify): one JSON call labels each note's quote supports / contradicts / mixed relative to the question; >=60% one way = "mostly ...", else "mixed". Skipped notes stay unlabelled, never guessed. Stored as `state.json` `meter` (`counts`, `overall`, `stances` by note id); `report.md` shows a meter line under the title and lists contradicting notes under Gaps.
+7. `report.md` ends with `## Sources`: each cited paper once, with its note ids, year and URL (`harness/report.py`).
 
 ## Modes
 `papers`: academic sources; panel = skeptical methodologist, domain expert, industry practitioner; template = literature review + gaps.

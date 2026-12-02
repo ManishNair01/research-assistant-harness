@@ -4,6 +4,7 @@ from harness.llm import ask, run_agent
 from harness.tools import build_gather_tools
 from harness.approval import request_approval
 from harness.verifier import verify_draft
+from harness.report import should_abstain
 
 
 def _lines(text):
@@ -75,8 +76,13 @@ def gather(run, mode):
     user = ("Sub-questions:\n" + "\n".join(run.data["subquestions"]) +
             "\n\nApproved queries:\n" + "\n".join(run.data["queries"]))
     # each search usually takes a step plus note-saving steps; cap the loop accordingly
-    run_agent(system, user, tools, handlers, max_steps=stop["max_searches"] * 2 + 4)
-    run.checkpoint("gather", n_notes=len(run.notes()))
+    out = run_agent(system, user, tools, handlers, max_steps=stop["max_searches"] * 2 + 4)
+    abstain = should_abstain(run, mode)
+    if abstain:
+        print(f"  [gather] ABSTAIN: {abstain['reason']}")
+    run.checkpoint("gather", n_notes=len(run.notes()), abstain=abstain,
+                   max_steps_hit=(out == "(max_steps reached)"),
+                   quotes_rejected=run.data.get("quotes_rejected", 0))
 
 
 def synthesize(run, mode):

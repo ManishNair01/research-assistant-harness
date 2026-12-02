@@ -2,6 +2,7 @@
 import sys, yaml
 from harness.state import Run
 from harness.stages.pipeline import STAGES
+from harness.report import build_report
 
 if __name__ == "__main__":
     question = sys.argv[1]
@@ -11,10 +12,12 @@ if __name__ == "__main__":
         mode = yaml.safe_load(f)
     run = Run.resume(resume) if resume else Run(question, mode_name)
     for stage in STAGES:
+        if run.data.get("abstain"):
+            break  # too little evidence: hard stop, no synthesis
         if run.has(stage.__name__):
             continue  # resume support
         print(f"== {stage.__name__}")
         stage(run, mode)
-    out = run.data["final"] + "\n\n## Recommendation\n" + run.data["recommendation"]
+    out = build_report(run)  # abstain report, or final + recommendation + run notes + sources
     (run.dir / "report.md").write_text(out, encoding="utf-8")
     print(f"Done -> {run.dir}/report.md")

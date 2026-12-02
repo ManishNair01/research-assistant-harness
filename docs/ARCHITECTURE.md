@@ -32,7 +32,8 @@ A checkpoint (`runs/<id>/state.json`) is written after every stage; `python main
 2. `search_papers` logs every abstract to `runs/<id>/fetched.jsonl`; `save_note` normalises whitespace/quotes and rejects quotes that are not substrings of the cited paper's fetched text (also: ellipses, <25 chars, wrong paper); the saved quote is the source's exact wording. Rejections go back to the model as text and are counted for the UI.
 3. Synthesis sees only notes and must cite `[note-id]`.
 4. TODO: a separate verifier call (temperature 0.2, JSON schema) judges each (sentence, quote) pair; unsupported sentences are removed, partial ones flagged. Trust score = supported / total.
-5. TODO: fewer than 3 notes means abstain; hitting `max_steps` is recorded in the report.
+5. Fewer than 3 notes (`min_notes` in the mode YAML overrides) means abstain: `state.json` gets `abstain`, the pipeline stops after gather and `report.md` says "Insufficient evidence found" with what was searched and found. Hitting `max_steps` and rejected quotes are listed under `## Run notes`.
+6. `report.md` ends with `## Sources`: each cited paper once, with its note ids, year and URL (`harness/report.py`).
 
 ## Modes
 `papers`: academic sources; panel = skeptical methodologist, domain expert, industry practitioner; template = literature review + gaps.

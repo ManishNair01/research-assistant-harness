@@ -67,7 +67,8 @@ def log_fetched(run, papers):
         for p in papers:
             if not p.get("abstract"):
                 continue
-            rec = {"url": p.get("url") or "", "title": p.get("title") or "", "text": p["abstract"]}
+            rec = {"url": p.get("url") or "", "title": p.get("title") or "",
+                   "year": p.get("year"), "text": p["abstract"]}
             if (rec["url"], rec["text"]) not in seen:
                 seen.add((rec["url"], rec["text"]))
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")

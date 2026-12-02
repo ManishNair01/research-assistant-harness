@@ -5,7 +5,9 @@ from harness.tools import build_gather_tools
 from harness.approval import request_approval
 from harness.meter import evidence_meter
 from harness.verifier import verify_draft
-from harness.report import should_abstain
+from harness.report import should_abstain, sources_section
+from harness.panel import run_panel
+from harness.recommend import recommend_next
 from harness.feed import build_feed
 
 
@@ -89,18 +91,38 @@ def gather(run, mode):
 
 def synthesize(run, mode):
     notes = run.notes()
-    ctx = "\n".join(f"[{n['id']}] {n['claim']} (quote: \"{n['quote']}\")" for n in notes)
-    system = ("Write the report using ONLY the notes provided. Cite every claim as [note-id]. "
-              "If notes don't cover something, say so in Gaps; do not invent.")
+    ctx = "\n".join(f"[{n['id']}] QUOTE: \"{n['quote']}\"\n    (summary, not evidence: {n['claim']})"
+                    for n in notes)
+    system = (
+        "Write the report using ONLY the notes provided; do not invent. Each note's QUOTE is the "
+        "only evidence: a separate checker will compare every cited sentence against the cited "
+        "quotes alone. Rules:\n"
+        "1. A sentence that cites [note-id] may state ONLY what that note's quote says. Do not "
+        "add details that are not in the quote (benchmark or dataset names, domains, numbers, "
+        "causes, comparisons), even if the summary mentions them. Keep the quote's hedging.\n"
+        "2. One finding per sentence, citation at the end, e.g. '... from 68% to 10% [note-1].' "
+        "Do not merge findings from different notes into one sentence.\n"
+        "3. Summary and Themes: findings only, every sentence cited. No advice or 'should'.\n"
+        "4. Gaps and Recommended research direction: your own reasoning about what the notes do "
+        "NOT show and what to study next. Write these WITHOUT [note-id] citations, except when "
+        "restating a finding, which must then follow rule 1.\n"
+        "If notes don't cover something, say so in Gaps.")
     draft = ask(system, f"Template:\n{mode['report_template']}\n\nQuestion: {run.question}\n\nNotes:\n{ctx}",
                 max_tokens=6000)
     run.checkpoint("synthesize", draft=draft)
 
 
 def panel(run, mode):
-    # TODO: for each persona in mode['panel'], critique the VERIFIED draft run.data['final'] (one ask() each),
-    # collect objections. Persona set must be bias-tested (see README).
-    run.checkpoint("panel", critiques=[])
+    """Propose 3 directions from the VERIFIED report; each persona scores + critiques them."""
+    report = run.data.get("final")
+    if not report:
+        print("  [panel] no verified report; skipped")
+        run.checkpoint("panel", directions=[], critiques=[], totals={}, failed_personas=[])
+        return
+    result = run_panel(report, run.question, mode["panel"])
+    print(f"  [panel] {len(result['critiques'])}/{len(mode['panel'])} personas; "
+          f"totals {result['totals']}")
+    run.checkpoint("panel", **result)
 
 
 def verify(run, mode):
@@ -111,12 +133,16 @@ def verify(run, mode):
     meter = evidence_meter(run.question, run.notes())
     print(f"  [meter] {meter['counts']} -> {meter['overall']}")
     run.checkpoint("verify", final=final, verdicts=results, flagged=flagged, trust=stats,
-                   meter=meter)
+                   meter=meter, sources=sources_section(run, final))
 
 
 def recommend(run, mode):
-    # TODO: use verified draft + panel critiques -> concrete next action.
-    run.checkpoint("recommend", recommendation="(not implemented)")
+    """Winning direction (by panel score) + a 'what to do next' card grounded in the report."""
+    rec = recommend_next(run.data.get("final", ""), run.question, run.data,
+                         {n["id"] for n in run.notes()})
+    print(f"  [recommend] {rec['status']}"
+          + (f": {rec['direction']['title']}" if "direction" in rec else ""))
+    run.checkpoint("recommend", recommendation=rec)
 
 
 def skim(run, mode):

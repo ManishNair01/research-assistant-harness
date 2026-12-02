@@ -30,5 +30,5 @@ assert "RAG cuts errors by 70% [note-1]." in final
 assert "- Bullet one" in final and "- The notes do not cover cost." in final
 assert "# Title" in final and "## Summary" in final
 assert (stats["total"], stats["supported"], stats["unsupported"], stats["partial"]) == (5, 2, 2, 1), stats
-assert "[note-2] T2" in final and "note-9" not in final.split("## Sources")[1]
+assert "## Sources" not in final, "sources are added once, by harness/report.py"
 print("OK", stats)

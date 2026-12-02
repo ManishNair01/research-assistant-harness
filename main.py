@@ -3,6 +3,7 @@ import sys, yaml
 from harness.state import Run
 from harness.stages.pipeline import STAGES
 from harness.report import build_report
+from harness.recommend import format_recommendation
 
 if __name__ == "__main__":
     question = sys.argv[1]

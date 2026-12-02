@@ -90,6 +90,8 @@ with tabs[2]:
     if stats:
         show(widgets.trust_meter(stats), height=150)
     st.markdown(widgets.cite_chips(final, ids), unsafe_allow_html=True)
+    if state.get("sources"):  # built in verify by harness/report.py (older runs: inside final)
+        st.markdown(state["sources"])
     if (choice / "report.md").exists():
         st.download_button("Download report.md", (choice / "report.md").read_bytes(), "report.md")
 

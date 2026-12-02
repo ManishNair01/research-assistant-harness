@@ -104,14 +104,7 @@ def verify_draft(draft, notes, judge=_judge):
     # a line whose sentences were all removed disappears entirely
     final = "\n".join(" ".join(kept[i]) for i in sorted(kept) if kept[i])
 
-    cited_ids = sorted({c for r in results if r["verdict"] != "unsupported"
-                        for c in r["cited"] if c in notes_by_id},
-                       key=lambda x: int(x.split("-")[1]))
-    if cited_ids:
-        final += "\n\n## Sources\n" + "\n".join(
-            f"- [{c}] {notes_by_id[c]['source_title']} - {notes_by_id[c]['source_url']}"
-            for c in cited_ids)
-
+    # Sources list is built once, by harness/report.py (sources_section), not here.
     count = lambda v: sum(r["verdict"] == v for r in results)
     stats = {"total": len(results), "supported": count("supported"),
              "partial": count("partial"), "unsupported": count("unsupported"),

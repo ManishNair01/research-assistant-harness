@@ -2,6 +2,7 @@
 import os, time, json, hashlib, threading
 from pathlib import Path
 import httpx
+from harness.grounding import check_quote, log_fetched
 
 SEARCH_PAPERS = {
     "name": "search_papers",
@@ -13,9 +14,11 @@ SEARCH_PAPERS = {
 }
 SAVE_NOTE = {
     "name": "save_note",
-    "description": ("Save one grounded finding. 'quote' must be copied VERBATIM "
-                    "from the source text you were shown. Never save a claim "
-                    "you can't quote."),
+    "description": ("Save one grounded finding. 'quote' must be ONE contiguous span "
+                    "(a full sentence or clause, no ellipses) copied VERBATIM from the "
+                    "ABSTRACT of the paper named in source_url/source_title. Quotes are "
+                    "checked against the fetched text and rejected if not found. Never "
+                    "save a claim you can't quote."),
     "input_schema": {"type": "object", "properties": {
         "claim": {"type": "string"}, "quote": {"type": "string"},
         "source_url": {"type": "string"}, "source_title": {"type": "string"},
@@ -114,8 +117,9 @@ def _openalex_search(query, n):
     return out
 
 
-def search_papers(query, max_results=5):
-    """Disk cache -> Semantic Scholar -> OpenAlex fallback. Errors are never cached."""
+def search_papers(query, max_results=5, on_fetch=None):
+    """Disk cache -> Semantic Scholar -> OpenAlex fallback. Errors are never cached.
+    on_fetch(papers) is called with every result list the model is shown (grounding log)."""
     cp = _cache_path(query, max_results)
     if cp.exists():
         papers = json.loads(cp.read_text(encoding="utf-8"))
@@ -133,6 +137,8 @@ def search_papers(query, max_results=5):
         if papers:  # don't cache empty results
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
             cp.write_text(json.dumps(papers, indent=1), encoding="utf-8")
+    if on_fetch:
+        on_fetch(papers)
     out = []
     for p in papers:
         if not p.get("abstract"):
@@ -149,8 +155,18 @@ def search_papers(query, max_results=5):
 
 def build_gather_tools(run):
     """Returns (schemas, handlers) bound to this run."""
+    def search(query, max_results=5):
+        return search_papers(query, max_results, on_fetch=lambda ps: log_fetched(run, ps))
+
     def save_note(**kw):
-        # TODO(grounding): reject if quote isn't a substring of text we actually fetched.
-        n = run.add_note(**kw)
+        ok, msg = check_quote(run, kw.get("quote", ""), kw.get("source_url", ""),
+                              kw.get("source_title", ""))
+        if not ok:
+            run.data["quotes_rejected"] = run.data.get("quotes_rejected", 0) + 1
+            with (run.dir / "rejected.jsonl").open("a", encoding="utf-8") as f:
+                f.write(json.dumps({**kw, "reason": msg}, ensure_ascii=False) + "\n")
+            print(f"  [grounding] quote rejected ({run.data['quotes_rejected']} so far)")
+            return f"REJECTED, note not saved: {msg}"
+        n = run.add_note(**{**kw, "quote": msg})  # msg = exact wording from the source text
         return f"saved {n['id']}"
-    return [SEARCH_PAPERS, SAVE_NOTE], {"search_papers": search_papers, "save_note": save_note}
+    return [SEARCH_PAPERS, SAVE_NOTE], {"search_papers": search, "save_note": save_note}

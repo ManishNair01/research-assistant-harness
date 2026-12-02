@@ -29,7 +29,7 @@ A checkpoint (`runs/<id>/state.json`) is written after every stage; `python main
 
 ## Grounding (the hard part)
 1. A claim is only saved with a verbatim quote and source (`save_note`).
-2. TODO: `search_papers` logs every abstract to `runs/<id>/fetched.jsonl`; `save_note` normalises whitespace/quotes and rejects quotes that are not substrings of fetched text (error returned to the model; rejections counted for the UI).
+2. `search_papers` logs every abstract to `runs/<id>/fetched.jsonl`; `save_note` normalises whitespace/quotes and rejects quotes that are not substrings of the cited paper's fetched text (also: ellipses, <25 chars, wrong paper); the saved quote is the source's exact wording. Rejections go back to the model as text and are counted for the UI.
 3. Synthesis sees only notes and must cite `[note-id]`.
 4. TODO: a separate verifier call (temperature 0.2, JSON schema) judges each (sentence, quote) pair; unsupported sentences are removed, partial ones flagged. Trust score = supported / total.
 5. TODO: fewer than 3 notes means abstain; hitting `max_steps` is recorded in the report.

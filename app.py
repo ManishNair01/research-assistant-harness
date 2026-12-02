@@ -24,7 +24,9 @@ st.markdown(f"<style>{theme.PAGE_CSS}</style>", unsafe_allow_html=True)
 
 
 def list_runs():
-    return sorted((p.parent for p in Path("runs").glob("*/state.json")), reverse=True)
+    # Newest first by last checkpoint, so the default is the latest run whatever its name.
+    files = sorted(Path("runs").glob("*/state.json"), key=lambda f: f.stat().st_mtime, reverse=True)
+    return [f.parent for f in files]
 
 
 def load(run_dir):
@@ -119,7 +121,7 @@ with tabs[3]:
     if state.get("critiques") and state.get("directions"):
         win = rec["direction"]["id"] if rec and "direction" in rec else None
         show(widgets.score_heatmap(state["directions"], state["critiques"],
-                                              state["totals"], win), height=130 + 72 * len(state["directions"]))
+                                              state["totals"], win), height=150 + 52 * len(state["directions"]))
         for c in state["critiques"]:
             with st.expander(c["persona"]):
                 for r in c["reviews"]:

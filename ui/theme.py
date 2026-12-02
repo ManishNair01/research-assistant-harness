@@ -152,4 +152,5 @@ hr{{border-color:rgb(var(--c-border)/.13)!important}}
 .star ul{{margin:0;padding-left:1.1rem}}
 .star li{{margin:.25rem 0}}
 .star .caveat li::marker{{color:rgb(var(--c-warn))}}
+.star [data-testid="stHeaderActionElements"],.star h3 a,.star h4 a{{display:none!important}}
 """

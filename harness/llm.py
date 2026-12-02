@@ -23,13 +23,25 @@ def _to_openai_tools(tools):
         "parameters": t["input_schema"]}} for t in tools]
 
 
-def ask(system: str, user: str, max_tokens: int = 4000) -> str:
-    """Single-shot call, no tools."""
-    r = client().chat.completions.create(
-        model=MODEL, max_tokens=max_tokens,
-        messages=[{"role": "system", "content": system},
-                  {"role": "user", "content": user}])
-    return r.choices[0].message.content or ""
+def ask(system: str, user: str, max_tokens: int = 4000, max_continuations: int = 3) -> str:
+    """Single-shot call, no tools. If the model hits max_tokens, keep asking it to
+    continue (up to max_continuations times) so output is never silently cut off."""
+    messages = [{"role": "system", "content": system},
+                {"role": "user", "content": user}]
+    text = ""
+    for _ in range(max_continuations + 1):
+        r = client().chat.completions.create(model=MODEL, max_tokens=max_tokens,
+                                             messages=messages)
+        choice = r.choices[0]
+        part = choice.message.content or ""
+        text += part
+        if choice.finish_reason != "length":
+            return text
+        messages += [{"role": "assistant", "content": part},
+                     {"role": "user", "content": "Continue exactly where you stopped. "
+                      "Do not repeat anything or add preamble."}]
+    print("  [warn] ask(): output still truncated after continuations")
+    return text + "\n\n[TRUNCATED: model output hit the token limit]"
 
 
 def run_agent(system, user, tools, handlers, max_steps=12, max_tokens=4000):
@@ -55,4 +67,5 @@ def run_agent(system, user, tools, handlers, max_steps=12, max_tokens=4000):
                 out = f"ERROR: {e}"
             print(f"  [tool] {tc.function.name}({tc.function.arguments[:80]})")
             messages.append({"role": "tool", "tool_call_id": tc.id, "content": str(out)})
-    return "(max_steps reached)"  # TODO: guardrail - surface this in the report
+    print("  [warn] run_agent: max_steps reached before the model finished")
+    return "(max_steps reached)"

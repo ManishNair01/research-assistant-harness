@@ -18,7 +18,7 @@ Deadline: everything shipped by 7:00 PM on 2 Dec 2026. Prefer a working end-to-e
 
 ## Architecture (see docs/ARCHITECTURE.md)
 One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code):
-`scope -> plan -> gather -> synthesize -> panel -> verify -> recommend`
+`scope -> plan -> gather -> synthesize -> verify -> panel -> recommend` (verify before panel; code `STAGES` still lists panel first and needs updating)
 - `harness/llm.py`: `ask()` single call; `run_agent()` the tool-use loop.
 - `harness/tools.py`: tool schemas + handlers (`search_papers`, `save_note`).
 - `harness/state.py`: `Run` = notes.jsonl + checkpoint (state.json) after each stage; resumable.
@@ -28,6 +28,8 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 ## Conventions
 - Python 3.11, run with `py` on this Windows machine. Deps in `requirements.txt` (openai, httpx, pyyaml, python-dotenv).
 - LLM via OpenRouter (OpenAI-compatible `openai` SDK). Model from `HARNESS_MODEL` (OpenRouter id, must support tool calling). Key: `OPENROUTER_API_KEY`.
+- Default model `deepseek/deepseek-v4.1-flash` (plain slug, never `:batch`). Supports tool calling and JSON-schema `response_format`. Use `temperature=0.2` for verify/panel/bias calls and retry every JSON parse once.
+- UI is Streamlit (the live link). Keys go in Streamlit secrets.
 - Notes are the only source of truth for the report: `{id, claim, quote, source_url, source_title, confidence}`. Synthesis cites `[note-id]`.
 - New behaviour per mode goes in YAML, not in new code paths.
 - Tool errors are returned to the model as text, never crash the run.
@@ -35,8 +37,10 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 
 ## Status
 Done: loop, state/checkpoints, `search_papers`, `save_note`, scope, plan, gather, synthesize, human approval gates on scope + plan (`harness/approval.py`).
-Stubs (TODO in code): panel, verify, recommend.
-Next (in order): quote-substring check in `save_note` -> separate verifier pass -> panel critiques -> recommendation -> full-text `fetch_paper` -> bias test -> Streamlit live link -> products mode.
+Stubs (TODO in code): verify, panel, recommend.
+**Shipping plan: `docs/PLAN.md`** (6 features, timeline, split, demo script). Feature freeze 18:15.
+Next (in order): quote-substring check in `save_note` (via `runs/<id>/fetched.jsonl`) + abstain (<3 notes) + sources list -> verifier (per-sentence JSON verdicts, trust score) -> panel -> decision (3 directions, persona scores 1-5) -> evidence meter -> bias test (`evals/bias_test.py`) -> Streamlit live link. Stretch: products mode (Tavily).
+Cut: full-text `fetch_paper`, subagents, async runs, LLM-judge evals, Likert scoring.
 Not yet verified end to end (no `OPENROUTER_API_KEY` was available when scaffolded).
 
 ## Environment notes

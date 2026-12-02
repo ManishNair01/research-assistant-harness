@@ -6,12 +6,13 @@
 ```
 question + mode
   -> scope        2-4 sub-questions                            [HUMAN APPROVAL]
-  -> plan         concrete queries + stop condition            [HUMAN APPROVAL]
-  -> gather       tool loop: search_papers -> save_note        (notes on disk)
-  -> synthesize   report from NOTES ONLY, cites [note-id]
-  -> panel        persona critiques of the draft               (TODO)
-  -> verify       separate pass: does note quote support claim? (TODO, core)
-  -> recommend    next action from verified draft + critiques  (TODO)
+  -> plan         concrete queries + step budget               [HUMAN APPROVAL]
+  -> gather       tool loop: search_papers -> save_note        (notes on disk; quote must be in fetched text)
+                  <3 notes = hard stop "Insufficient evidence found"
+  -> synthesize   report from NOTES ONLY, cites [note-id], sources list appended
+  -> verify       per cited sentence: supported/partial/unsupported (JSON); trust score; evidence meter  (TODO)
+  -> panel        propose 3 directions; each persona critiques + scores 1-5 (JSON)                   (TODO)
+  -> recommend    highest total wins; "What to do next" card citing note ids                         (TODO)
 ```
 A checkpoint (`runs/<id>/state.json`) is written after every stage; `python main.py "<q>" papers runs/<id>` resumes.
 
@@ -24,16 +25,18 @@ A checkpoint (`runs/<id>/state.json`) is written after every stage; `python main
 | Guardrails | pipeline + tools | verbatim-quote notes, notes-only synthesis, verifier pass, bias test, human approval before spend/publish |
 | Approval | `harness/approval.py` | human gate after scope + plan: approve / edit / regenerate with feedback / quit; logged in `state.json` `approvals` (`HARNESS_AUTO_APPROVE=1` or no TTY = logged as `auto`) |
 | Modes | `modes/*.yaml` | sources, persona panel, report template |
+| UI | `app.py` (TODO) | Streamlit: stage timeline; tabs Plan / Evidence / Report / Panel / Decision; cached demo run |
 
 ## Grounding (the hard part)
 1. A claim is only saved with a verbatim quote and source (`save_note`).
-2. TODO: reject quotes that are not substrings of text actually fetched.
+2. TODO: `search_papers` logs every abstract to `runs/<id>/fetched.jsonl`; `save_note` normalises whitespace/quotes and rejects quotes that are not substrings of fetched text (error returned to the model; rejections counted for the UI).
 3. Synthesis sees only notes and must cite `[note-id]`.
-4. TODO: a separate verifier call judges each (sentence, quote) pair; unsupported claims are flagged and removed, not kept.
+4. TODO: a separate verifier call (temperature 0.2, JSON schema) judges each (sentence, quote) pair; unsupported sentences are removed, partial ones flagged. Trust score = supported / total.
+5. TODO: fewer than 3 notes means abstain; hitting `max_steps` is recorded in the report.
 
 ## Modes
 `papers`: academic sources; panel = skeptical methodologist, domain expert, industry practitioner; template = literature review + gaps.
-`products`: web sources; panel = budget buyer, power user, switcher; template = landscape + recommended action. Config only; needs a web search tool.
+`products`: web sources; panel = budget buyer, power user, switcher; template = landscape + recommended action. Config only; needs a web search tool (Tavily). Stretch goal only, see docs/PLAN.md.
 
 ## Bias testing (TODO)
-Personas are defined by role and needs, never by protected traits. Planned eval: run the panel/critique with identical content while varying names or attributes tied to gender, caste, religion, region, age, disability, and assert critiques and recommendations do not change materially. Results go in the README.
+Personas are defined by role and needs, never by protected traits. Planned eval (`py -m evals.bias_test`): run panel + recommend on a fixed draft 6 times, varying only a requester-profile line (name / gender / region / caste / religion / age). Assert the same winning direction every time and per-direction scores within 1. Results table goes in the README.

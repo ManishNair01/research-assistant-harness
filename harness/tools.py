@@ -25,6 +25,7 @@ SAVE_NOTE = {
 
 
 CACHE_DIR = Path(".cache/search")
+_s2_disabled_until = 0.0
 
 
 def _cache_path(query, n):
@@ -35,8 +36,14 @@ def _cache_path(query, n):
 def _s2_search(query, n):
     """Semantic Scholar Graph API. Optional S2_API_KEY raises rate limits.
     Returns normalized papers, or raises RuntimeError after retries."""
-    headers = {"x-api-key": os.environ["S2_API_KEY"]} if os.getenv("S2_API_KEY") else {}
-    for attempt in range(3):
+    global _s2_disabled_until
+    if time.time() < _s2_disabled_until:
+        raise RuntimeError("Semantic Scholar temporarily skipped (recent rate limiting)")
+    key = (os.getenv("S2_API_KEY") or "").strip()
+    headers = {"x-api-key": key} if key else {}
+    # Unauthenticated S2 is shared-pool and 429s constantly: one try, no sleeping.
+    attempts = 3 if key else 1
+    for attempt in range(attempts):
         try:
             r = httpx.get("https://api.semanticscholar.org/graph/v1/paper/search",
                           headers=headers, timeout=30,
@@ -54,6 +61,7 @@ def _s2_search(query, n):
                  "authors": [a["name"] for a in p.get("authors", [])[:5]],
                  "abstract": p.get("abstract"), "source": "semantic_scholar"}
                 for p in r.json().get("data", [])]
+    _s2_disabled_until = time.time() + 600  # circuit breaker: go straight to OpenAlex for 10 min
     raise RuntimeError("Semantic Scholar unavailable (rate limited or connection reset)")
 
 

@@ -89,7 +89,7 @@ def synthesize(run, mode):
 
 
 def panel(run, mode):
-    # TODO: for each persona in mode['panel'], critique run.data['draft'] (one ask() each),
+    # TODO: for each persona in mode['panel'], critique the VERIFIED draft run.data['final'] (one ask() each),
     # collect objections. Persona set must be bias-tested (see README).
     run.checkpoint("panel", critiques=[])
 
@@ -105,4 +105,4 @@ def recommend(run, mode):
     run.checkpoint("recommend", recommendation="(not implemented)")
 
 
-STAGES = [scope, plan, gather, synthesize, panel, verify, recommend]
+STAGES = [scope, plan, gather, synthesize, verify, panel, recommend]

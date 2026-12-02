@@ -18,7 +18,7 @@ Deadline: everything shipped by 7:00 PM on 2 Dec 2026. Prefer a working end-to-e
 
 ## Architecture (see docs/ARCHITECTURE.md)
 One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code):
-`scope -> plan -> gather -> synthesize -> verify -> panel -> recommend` (verify before panel; code `STAGES` still lists panel first and needs updating)
+`scope -> plan -> gather -> synthesize -> verify -> panel -> recommend` (verify before panel)
 - `harness/llm.py`: `ask()` single call; `run_agent()` the tool-use loop.
 - `harness/tools.py`: tool schemas + handlers (`search_papers`, `save_note`).
 - `harness/state.py`: `Run` = notes.jsonl + checkpoint (state.json) after each stage; resumable.
@@ -26,7 +26,7 @@ One fixed pipeline, pluggable per-mode config in `modes/*.yaml` (data, not code)
 - `main.py`: CLI entry.
 
 ## Conventions
-- Python 3.11, run with `py` on this Windows machine. Deps in `requirements.txt` (openai, httpx, pyyaml, python-dotenv).
+- Python 3.11, run with `py` on this Windows machine. Deps in `requirements.txt` (openai, httpx, pyyaml, python-dotenv, streamlit).
 - LLM via OpenRouter (OpenAI-compatible `openai` SDK). Model from `HARNESS_MODEL` (OpenRouter id, must support tool calling). Key: `OPENROUTER_API_KEY`.
 - Default model `deepseek/deepseek-v4.1-flash` (plain slug, never `:batch`). Supports tool calling and JSON-schema `response_format`. Use `temperature=0.2` for verify/panel/bias calls and retry every JSON parse once.
 - UI is Streamlit (the live link). Keys go in Streamlit secrets.

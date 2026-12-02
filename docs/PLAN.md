@@ -11,7 +11,7 @@ OpenRouter `deepseek/deepseek-v4.1-flash` (plain slug, not `:batch`). It support
 
 ## Stage order
 `scope -> plan -> gather -> synthesize -> verify -> panel -> recommend`
-(Verify now runs before panel, so the panel critiques only the verified draft. The `STAGES` list in `harness/stages/pipeline.py` must be updated to match.)
+(Verify now runs before panel, so the panel critiques only the verified draft.)
 
 ## The 6 features (all must work; nothing else)
 | # | Feature | What the judge sees | Harness part | Stage |

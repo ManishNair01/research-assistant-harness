@@ -23,20 +23,33 @@ def _to_openai_tools(tools):
         "parameters": t["input_schema"]}} for t in tools]
 
 
-def ask(system: str, user: str, max_tokens: int = 4000, max_continuations: int = 3) -> str:
+def ask(system: str, user: str, max_tokens: int = 4000, max_continuations: int = 3,
+        temperature: float | None = None, response_format: dict | None = None) -> str:
     """Single-shot call, no tools. If the model hits max_tokens, keep asking it to
-    continue (up to max_continuations times) so output is never silently cut off."""
+    continue (up to max_continuations times) so output is never silently cut off.
+
+    temperature: e.g. 0.2 for verify / panel / bias calls.
+    response_format: e.g. {"type": "json_schema", "json_schema": {...}} for structured
+    output. JSON calls are NOT continued (stitched halves would be invalid JSON); a
+    cutoff raises ValueError so the caller's one JSON retry can handle it."""
     messages = [{"role": "system", "content": system},
                 {"role": "user", "content": user}]
+    extra = {}
+    if temperature is not None:
+        extra["temperature"] = temperature
+    if response_format is not None:
+        extra["response_format"] = response_format
     text = ""
     for _ in range(max_continuations + 1):
         r = client().chat.completions.create(model=MODEL, max_tokens=max_tokens,
-                                             messages=messages)
+                                             messages=messages, **extra)
         choice = r.choices[0]
         part = choice.message.content or ""
         text += part
         if choice.finish_reason != "length":
             return text
+        if response_format is not None:
+            raise ValueError("ask(): JSON output hit max_tokens; raise max_tokens or retry")
         messages += [{"role": "assistant", "content": part},
                      {"role": "user", "content": "Continue exactly where you stopped. "
                       "Do not repeat anything or add preamble."}]

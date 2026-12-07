@@ -6,8 +6,6 @@ roadtoycmu
 - **Members:** Rachit Arora, Manish Nair, Kabir Anand
 - **Track:** 02 Research
 
-_Live link and demo video: coming before 7:00 PM._
-
 ## What it does
 Give it a research question; it gathers papers, writes a cited literature review with gaps, has a simulated expert panel critique it, verifies every citation against saved notes, and recommends a research direction.
 
@@ -83,4 +81,4 @@ Limits: it tests scoring and the winner on fixed directions, not whether the mod
 **Skim feed ordering.** The swipeable feed of findings (`harness/feed.py`) ranks cards in code, using only three signals: how directly the quote answers the question (relevance 1-5), stance, and publication year. Within each relevance level, supporting, contradicting and mixed findings take turns, so evidence against the majority view is not pushed to the bottom; within a stance, newer papers come first. Citation count, venue, journal prestige, author names, institution and country are never used, so the ranking cannot favour well-known labs, rich institutions or particular regions. `py -m tests.test_feed` checks this ordering.
 
 ## Status
-Work in progress during the buildathon. Scope, plan, gather, synthesize and verify (separate-pass citation check) run end to end; panel, recommend and the bias test are implemented but not yet run against the real model. See AGENTS.md and docs/PLAN.md.
+Built during the buildathon on 2 Dec 2026. Scope, plan, gather, synthesize and verify (separate-pass citation check) run end to end. Panel and recommend have run against the real model in the bias test (one run; results under Bias check above).

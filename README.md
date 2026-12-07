@@ -5,6 +5,7 @@ roadtoycmu
 - **Team:** Bablu Badmash
 - **Members:** Rachit Arora, Manish Nair, Kabir Anand
 - **Track:** 02 Research
+- **Live link:** [Refero](https://refero-ruddy.vercel.app/)
 
 ## What it does
 Give it a research question; it gathers papers, writes a cited literature review with gaps, has a simulated expert panel critique it, verifies every citation against saved notes, and recommends a research direction.

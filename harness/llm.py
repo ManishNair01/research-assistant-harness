@@ -84,7 +84,7 @@ def run_agent(system, user, tools, handlers, max_steps=12, max_tokens=4000):
                 out = handlers[tc.function.name](**args)
             except Exception as e:  # tool errors go back to the model, not crash
                 out = f"ERROR: {e}"
-            print(f"  [tool] {tc.function.name}({tc.function.arguments[:80]})")
+            print(f"  [tool] {tc.function.name}({(tc.function.arguments or '')[:80]})")
             messages.append({"role": "tool", "tool_call_id": tc.id, "content": str(out)})
     print("  [warn] run_agent: max_steps reached before the model finished")
     return "(max_steps reached)"

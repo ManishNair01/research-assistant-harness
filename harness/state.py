@@ -35,6 +35,9 @@ class Run:
     # --- notes ---
     def add_note(self, claim, quote, source_url, source_title, confidence):
         notes = self.notes()
+        for n in notes:  # a resumed gather reruns and meets the same quotes again
+            if n["quote"] == quote and n["source_url"] == source_url:
+                return n
         note = {"id": f"note-{len(notes)+1}", "claim": claim, "quote": quote,
                 "source_url": source_url, "source_title": source_title,
                 "confidence": confidence}

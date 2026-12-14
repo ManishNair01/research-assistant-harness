@@ -1,5 +1,8 @@
 """Run: py -m tests.test_verifier   (no network; the judge is stubbed)"""
+from harness.console import safe_output
 from harness.verifier import verify_draft
+
+safe_output()  # the report under test contains a warning sign
 
 NOTES = [{"id": "note-1", "quote": "q1", "source_title": "T1", "source_url": "u1"},
          {"id": "note-2", "quote": "q2", "source_title": "T2", "source_url": "u2"}]

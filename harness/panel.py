@@ -75,6 +75,8 @@ def _check_reviews(d):
         raise ValueError("reviews must cover each direction 1-3 exactly once")
     if not all(1 <= r["score"] <= 5 for r in rs):
         raise ValueError("score must be 1-5")
+    if not all(isinstance(r.get(k), str) for r in rs for k in ("objection", "strength")):
+        raise ValueError("every review needs an objection and a strength")
 
 
 def critique(persona, report, directions, ask_fn=ask, context=None):
@@ -94,8 +96,13 @@ def critique(persona, report, directions, ask_fn=ask, context=None):
 def run_panel(report, question, personas, ask_fn=ask, context=None, directions=None):
     """Returns {directions, critiques, totals} (totals: direction id -> sum of scores).
     `context` / `directions` are for the bias test only (vary the requester, fix the options)."""
-    directions = directions or propose_directions(report, question, ask_fn, context)
     critiques, failed = [], []
+    try:
+        directions = directions or propose_directions(report, question, ask_fn, context)
+    except Exception as e:  # no directions: the verified report must still be written
+        print(f"  [panel] could not propose directions: {e}")
+        return {"directions": [], "critiques": [], "totals": {},
+                "failed_personas": [{"persona": "(directions)", "error": str(e)}]}
     for p in personas:
         try:
             critiques.append(critique(p, report, directions, ask_fn, context))

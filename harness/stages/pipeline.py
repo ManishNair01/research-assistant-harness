@@ -33,6 +33,14 @@ def scope(run, mode):
     run.checkpoint("scope", subquestions=subs)
 
 
+def _int(value, default):
+    """A count from model output, or `default` when it is not a number."""
+    try:
+        return int(value)
+    except (TypeError, ValueError, OverflowError):
+        return default
+
+
 def _parse_plan(text, subs):
     """Model output -> (queries, stop). Falls back to sub-questions if JSON is bad."""
     m = re.search(r"\{.*\}", text, re.S)
@@ -40,10 +48,11 @@ def _parse_plan(text, subs):
         d = json.loads(m.group(0)) if m else {}
     except json.JSONDecodeError:
         d = {}
-    queries = [q.strip() for q in d.get("queries", []) if isinstance(q, str) and q.strip()]
-    stop = d.get("stop") or {}
-    stop = {"target_notes": int(stop.get("target_notes", 10)),
-            "max_searches": int(stop.get("max_searches", max(len(queries), 6)))}
+    raw = d.get("queries")
+    queries = [q.strip() for q in raw if isinstance(q, str) and q.strip()] if isinstance(raw, list) else []
+    stop = d.get("stop") if isinstance(d.get("stop"), dict) else {}
+    stop = {"target_notes": _int(stop.get("target_notes"), 10),
+            "max_searches": _int(stop.get("max_searches"), max(len(queries), 6))}
     return (queries or list(subs)), stop
 
 

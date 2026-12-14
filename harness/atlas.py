@@ -277,6 +277,8 @@ def write_atlas(run_dirs, out=None, use_llm=True):
 
 
 if __name__ == "__main__":
+    from harness.console import safe_output
+    safe_output()
     args = sys.argv[1:]
     use_llm = "--no-llm" not in args
     args = [a for a in args if a != "--no-llm"]
